@@ -11,8 +11,8 @@ import { JwtAuthGuard } from './guards/auth.guard';
 import { RolesGuard } from './guards/roles.guard';
 import { User } from '../user/entities/user.entity';
 import { Admin } from '../admin/entities/admin.entity';
-import { Barber } from '../barber/entities/barber.entity';
-import { SalonOwner } from '../salon-owner/entities/salon-owner.entity';
+import { Barber } from '../resident/entities/barber.entity';
+import { SalonOwner } from '../manager/entities/manager.entity';
 
 @Module({
   controllers: [AuthController],

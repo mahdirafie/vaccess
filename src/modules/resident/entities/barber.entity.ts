@@ -6,15 +6,15 @@ import {
   ManyToOne,
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
-import { Salon } from '../../salon/entities/salon.entity';
+import { Building } from '../../building/entities/building.entity';
 
-@Entity({ tableName: 'schedules' })
+@Entity({ tableName: 'residents' })
 @Unique({ properties: ['phone'] })
-export class Schedule extends BaseEntity {
+export class Barber extends BaseEntity {
   [OptionalProps]!: 'createdAt' | 'gender';
 
-  @ManyToOne(() => Salon, { deleteRule: 'cascade' })
-  salon!: Salon;
+  @ManyToOne(() => Building, { deleteRule: 'cascade' })
+  building!: Building;
 
   @Property({ nullable: true })
   firstName!: string | null;
@@ -24,4 +24,7 @@ export class Schedule extends BaseEntity {
 
   @Property({ length: 11, type: 'string' })
   phone!: string;
+
+  @Property({ default: true })
+  gender!: boolean;
 }

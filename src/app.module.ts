@@ -10,7 +10,6 @@ import { AppController } from './app.controller';
 import { AuthModule } from './modules/auth/auth.module';
 import { UtilModule } from './modules/util/util.module';
 import { NotificationModule } from './modules/notification/notification.module';
-import { PlanModule } from './modules/plan/plan.module';
 import { jwtConfig } from './config/jwt.config';
 
 @Module({
@@ -34,7 +33,6 @@ import { jwtConfig } from './config/jwt.config';
     AuthModule,
     UtilModule,
     NotificationModule,
-    PlanModule,
   ],
   controllers: [AppController],
   providers: [],

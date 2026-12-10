@@ -3,7 +3,7 @@ import { BaseEntity } from '../../../common/entity/base.entity';
 
 @Entity({ tableName: 'salons' })
 @Unique({ properties: ['phone'] })
-export class Salon extends BaseEntity {
+export class Building extends BaseEntity {
   [OptionalProps]!: 'createdAt' | 'gender';
 
   @Property({ nullable: false })

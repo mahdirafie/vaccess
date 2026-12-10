@@ -7,14 +7,14 @@ import {
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import { RoleEnum } from '../enum/role.enum';
-import { Salon } from '../../salon/entities/salon.entity';
+import { Building } from '../../building/entities/building.entity';
 
 @Entity({ tableName: 'refresh_tokens' })
 export class RefreshToken extends BaseEntity {
   [OptionalProps]?: 'createdAt' | 'salon';
 
-  @ManyToOne(() => Salon, { nullable: true, deleteRule: 'cascade' })
-  salon?: Salon | null;
+  @ManyToOne(() => Building, { nullable: true, deleteRule: 'cascade' })
+  building?: Building | null;
 
   @Property({ type: 'string', length: 26 })
   personId!: string;

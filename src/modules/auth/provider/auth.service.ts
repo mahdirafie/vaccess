@@ -16,8 +16,8 @@ import { Otp } from '../entities/otp.entity';
 import { RoleEnum } from '../enum/role.enum';
 import { User } from '../../user/entities/user.entity';
 import { Admin } from '../../admin/entities/admin.entity';
-import { Barber } from '../../barber/entities/barber.entity';
-import { SalonOwner } from '../../salon-owner/entities/salon-owner.entity';
+import { Barber } from '../../resident/entities/barber.entity';
+import { SalonOwner } from '../../manager/entities/manager.entity';
 import { AuthUser } from '../interface/auth.interface';
 
 @Injectable()
@@ -228,31 +228,31 @@ export class AuthService {
       }
       case RoleEnum.Barber: {
         const barber = await this.em.findOne(Barber, identifier, {
-          populate: ['salon'],
+          populate: ['building'],
         });
         if (!barber) {
           return null;
         }
-        if (!barber.salon) {
+        if (!barber.building) {
           throw new BadRequestException(
-            'Barber account is not linked to a salon',
+            'Barber account is not linked to a building',
           );
         }
-        return { id: barber.id, role, salonId: barber.salon.id };
+        return { id: barber.id, role, salonId: barber.building.id };
       }
       case RoleEnum.SalonOwner: {
         const owner = await this.em.findOne(SalonOwner, identifier, {
-          populate: ['salon'],
+          populate: ['building'],
         });
         if (!owner) {
           return null;
         }
-        if (!owner.salon) {
+        if (!owner.building) {
           throw new BadRequestException(
-            'Salon owner account is not linked to a salon',
+            'Manager account is not linked to a building',
           );
         }
-        return { id: owner.id, role, salonId: owner.salon.id };
+        return { id: owner.id, role, salonId: owner.building.id };
       }
       case RoleEnum.User: {
         const user = await this.em.findOne(User, identifier);

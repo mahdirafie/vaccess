@@ -1,20 +1,10 @@
-import {
-  Entity,
-  Property,
-  OptionalProps,
-  Unique,
-  ManyToOne,
-} from '@mikro-orm/core';
+import { Entity, Property, OptionalProps, Unique } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
-import { Salon } from '../../salon/entities/salon.entity';
 
 @Entity({ tableName: 'admins' })
 @Unique({ properties: ['phone'] })
 export class Admin extends BaseEntity {
   [OptionalProps]!: 'createdAt';
-
-  @ManyToOne(() => Salon, { nullable: true, deleteRule: 'cascade' })
-  salon?: Salon | null;
 
   @Property({ nullable: true })
   firstName!: string | null;

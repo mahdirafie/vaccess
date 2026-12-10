@@ -8,7 +8,7 @@ import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { EntityManager } from '@mikro-orm/postgresql';
 import { RefreshToken } from '../entities/refresh-token.entity';
-import { Salon } from '../../salon/entities/salon.entity';
+import { Building } from '../../building/entities/building.entity';
 import { RoleEnum } from '../enum/role.enum';
 import {
   AccessTokenPayload,
@@ -83,7 +83,7 @@ export class TokenService {
       hashedToken: this.hashRefreshToken(refreshToken),
       personId,
       role,
-      salon: salonId ? this.em.getReference(Salon, salonId) : null,
+      building: salonId ? this.em.getReference(Building, salonId) : null,
       expireAt,
     });
 
@@ -96,7 +96,7 @@ export class TokenService {
     const record = await this.em.findOne(
       RefreshToken,
       { hashedToken: this.hashRefreshToken(refreshToken) },
-      { populate: ['salon'] },
+      { populate: ['building'] },
     );
 
     if (!record) {
