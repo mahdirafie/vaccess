@@ -1,18 +1,19 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
 import { Logger, RequestMethod, ValidationPipe } from '@nestjs/common';
-import { MikroORM, RequestContext } from '@mikro-orm/postgresql';
-import { NextFunction, Request } from 'express';
-import { GlobalExceptionFilter } from './common/exceptions/global-exception.filter';
+import { MikroORM, RequestContext } from '@mikro-orm/core';
+import { AppModule } from './app.module';
+import { GlobalExceptionFilter } from './common/exeptions/global-exception.filter';
+import { ConfigService } from '@nestjs/config';
 import { ResponseInterceptor } from './common/interceptors/response.interceptor';
-import cookieParser from 'cookie-parser';
-import { ConfigModule, ConfigService } from '@nestjs/config';
 import { getSwaggerConfig } from './config/swagger.config';
+import cookieParser from 'cookie-parser';
+import type { NextFunction, Request, Response } from 'express';
 
 async function bootstrap() {
-  const logger = new Logger('app');
+  const logger = new Logger('APP');
 
   const app = await NestFactory.create(AppModule);
+  app.enableCors();
 
   const orm = app.get(MikroORM);
   app.use((_req: Request, _res: Response, next: NextFunction) =>
@@ -26,17 +27,13 @@ async function bootstrap() {
 
   app.useGlobalPipes(
     new ValidationPipe({
-      transform: true
-    })
-  )
-
+      transform: true,
+    }),
+  );
   const config = app.get(ConfigService);
 
   app.setGlobalPrefix(config.getOrThrow<string>('app.apiPrefix'), {
-    exclude: [{
-      path: '',
-      method: RequestMethod.GET
-    }],
+    exclude: [{ path: '', method: RequestMethod.GET }],
   });
 
   getSwaggerConfig(app);
@@ -48,4 +45,4 @@ async function bootstrap() {
     logger.log(`Swagger documentation: http://localhost:${APP_PORT}/docs`);
   });
 }
-bootstrap();
+void bootstrap();

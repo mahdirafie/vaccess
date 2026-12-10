@@ -1,98 +1,181 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Ghazal API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Backend API for **غزل (Ghazal)**, an Iran-only salon and barber booking platform.
+Built with NestJS 11, MikroORM 6, and PostgreSQL. The web client lives in the
+sibling repository `../ghazal-front`.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+- Persian-first product; timestamps stored in UTC and displayed as Jalali in
+  `Asia/Tehran`; money stored as integer **rial**.
+- Phone OTP authentication with JWT access/refresh tokens in **httpOnly
+  cookies**.
+- API prefix `/api` (configurable); Swagger at `/docs`.
 
-## Description
+## Status
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+This repository is a **partial foundation**, not a finished backend:
 
-## Project setup
+- Working: auth (OTP, refresh, logout, `me`), plans CRUD, a user list, and the
+  SMS.ir adapter.
+- Scaffolding/missing: salons, branches, barbers, schedules, availability,
+  reservations, reviews, subscription lifecycle, payments, notifications.
+- No database migrations yet; the schema is created from entities in local
+  development.
+- The build and tests pass; lint currently fails on a few pre-existing errors.
 
-```bash
-$ npm install
-```
+See [`.ai/CURRENT_STATUS.md`](./.ai/CURRENT_STATUS.md) for the exact state and
+[`.ai/TASKS.md`](./.ai/TASKS.md) for the execution plan. The target contract is
+in [`docs/API.md`](./docs/API.md) and [`docs/DATABASE.md`](./docs/DATABASE.md);
+do not assume an endpoint exists because it is documented.
 
-## Compile and run the project
+## Documentation
 
-```bash
-# development
-$ npm run start
+| Topic | Document |
+| --- | --- |
+| Product and backend responsibilities | [docs/PROJECT.md](./docs/PROJECT.md) |
+| Requirements and status | [docs/REQUIREMENTS.md](./docs/REQUIREMENTS.md) |
+| Architecture and modules | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) |
+| Dependencies and versions | [docs/TECH_STACK.md](./docs/TECH_STACK.md) |
+| Data model and migrations | [docs/DATABASE.md](./docs/DATABASE.md) |
+| REST contract | [docs/API.md](./docs/API.md) |
+| OTP, tokens, authorization | [docs/AUTHENTICATION.md](./docs/AUTHENTICATION.md) |
+| Coding standards | [docs/CODING_STANDARDS.md](./docs/CODING_STANDARDS.md) |
+| Security | [docs/SECURITY.md](./docs/SECURITY.md) |
+| Testing | [docs/TESTING.md](./docs/TESTING.md) |
+| Deployment | [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) |
+| Decisions | [docs/DECISIONS.md](./docs/DECISIONS.md) |
+| Agent rules | [AGENTS.md](./AGENTS.md) |
 
-# watch mode
-$ npm run start:dev
+## Setup
 
-# production mode
-$ npm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Install dependencies:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Copy `.env.example` to `.env` and configure the database and secrets. All
+required variables are validated at startup by `src/config/env.validation.ts`;
+see [docs/DEPLOYMENT.md](./docs/DEPLOYMENT.md) §2 for the full list.
 
-## Resources
+## Database
 
-Check out a few resources that may come in handy when working with NestJS:
+Migrations are the intended release mechanism, but there are **none yet**.
+For local development the schema can be created from entities:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```bash
+npm run build          # the MikroORM CLI reads dist/
+npm run db:create
+npm run db:update      # local prototyping only
+```
 
-## Support
+> **Warning:** `db:reset`, `db:drop`, `db:refresh`, and `migration:fresh`
+> destroy data. Never run them against a shared or production database.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+Seed admins and plans (idempotent):
 
-## Stay in touch
+```bash
+npm run seed:admins
+npm run seed:plans
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+Replace the sample admin phone numbers in `src/database/seeders/seed-admins.ts`
+before any real deployment.
 
-## License
+## Run
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Development:
+
+```bash
+npm run start:dev
+```
+
+Production:
+
+```bash
+npm run build
+npm run start:prod
+```
+
+## Checks
+
+```bash
+npm run build
+npm test -- --runInBand
+npm run lint
+```
+
+`npm run lint` applies fixes and currently reports pre-existing errors; see
+[`.ai/CURRENT_STATUS.md`](./.ai/CURRENT_STATUS.md).
+
+## Swagger
+
+API documentation is served at:
+
+```text
+/docs
+```
+
+The root `/` redirects there.
+
+## Authentication
+
+Authentication is OTP-based. The same two endpoints are available for every
+account type, selected through the `:role` path parameter:
+
+| Role | Value |
+| --- | --- |
+| Admin | `admin` |
+| Barber | `barber` |
+| Salon owner | `salon-owner` |
+| User (customer) | `user` |
+
+### Request a code
+
+```http
+POST /api/auth/{role}/request-otp
+Content-Type: application/json
+
+{ "phone": "09121234567" }
+```
+
+The response is intentionally generic so it does not reveal whether an account
+exists. A code is only sent for registered accounts.
+
+In `development` mode no SMS is sent; the generated code is included in the
+`otp` field of the response and logged by the server. In `production` the code
+is delivered via SMS and never returned in the response.
+
+### Verify a code
+
+```http
+POST /api/auth/{role}/verify-otp
+Content-Type: application/json
+
+{ "phone": "09121234567", "otp": "12345" }
+```
+
+On success the access and refresh tokens are set as `httpOnly` cookies and the
+authenticated account is returned.
+
+### Session endpoints
+
+| Method | Path | Description |
+| --- | --- | --- |
+| POST | `/api/auth/refresh-token` | Rotates the refresh token and issues a new access token |
+| POST | `/api/auth/logout` | Revokes the refresh token and clears cookies |
+| GET | `/api/auth/me` | Returns the current access-token payload |
+
+OTP settings are configured with `OTP_EXPIRE_SECONDS`,
+`OTP_MAX_ATTEMPTS`, and `OTP_RESEND_COOLDOWN_SECONDS`. See
+[`.env.example`](./.env.example) for all required environment variables.
+
+## API contract notes
+
+- Successful responses are wrapped as `{ "success": true, "data": ... }`.
+- Errors are `{ "statusCode", "message", "path", "timestamp" }`.
+- Protected routes read the `access_token` cookie; there is no Authorization
+  header and no token in JavaScript storage.
+- Never trust the client for role, salon ownership, price, or slot availability.
+
+Details: [docs/API.md](./docs/API.md) and
+[docs/AUTHENTICATION.md](./docs/AUTHENTICATION.md).

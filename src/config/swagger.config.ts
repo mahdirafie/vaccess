@@ -3,8 +3,8 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 
 export function getSwaggerConfig(app: INestApplication): void {
   const config = new DocumentBuilder()
-    .setTitle('VACCESS API')
-    .setDescription('VACCESS API documentation')
+    .setTitle('cyberyan API')
+    .setDescription('cyberyan API documentation')
     .setVersion('1.0')
     .build();
 
