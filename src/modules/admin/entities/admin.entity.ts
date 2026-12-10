@@ -1,17 +1,11 @@
-import { Entity, Property, OptionalProps, Unique } from '@mikro-orm/core';
+import { Entity, OptionalProps, OneToOne } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
+import { User } from '../../user/entities/user.entity';
 
 @Entity({ tableName: 'admins' })
-@Unique({ properties: ['phone'] })
 export class Admin extends BaseEntity {
   [OptionalProps]!: 'createdAt';
 
-  @Property({ nullable: true })
-  firstName!: string | null;
-
-  @Property({ nullable: true })
-  lastName!: string | null;
-
-  @Property({ length: 11, type: 'string' })
-  phone!: string;
+  @OneToOne(() => User, { deleteRule: 'cascade' })
+  user!: User;
 }

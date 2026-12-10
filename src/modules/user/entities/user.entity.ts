@@ -3,18 +3,17 @@ import {
   Property,
   OptionalProps,
   Unique,
-  ManyToOne,
+  OneToOne,
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
-import { Building } from '../../building/entities/building.entity';
+import { Manager } from '../../manager/entities/manager.entity';
+import { Admin } from '../../admin/entities/admin.entity';
+import { Resident } from '../../resident/entities/resident.entity';
 
 @Entity({ tableName: 'users' })
 @Unique({ properties: ['phone'] })
 export class User extends BaseEntity {
   [OptionalProps]!: 'createdAt' | 'gender';
-
-  @ManyToOne(() => Building, { nullable: true, deleteRule: 'cascade' })
-  building?: Building | null;
 
   @Property({ nullable: true })
   firstName!: string | null;
@@ -25,6 +24,12 @@ export class User extends BaseEntity {
   @Property({ length: 11, type: 'string' })
   phone!: string;
 
-  @Property({ default: true })
-  gender!: boolean;
+  @OneToOne(() => Manager, { deleteRule: 'cascade' })
+  manager!: Manager;
+
+  @OneToOne(() => Admin, { deleteRule: 'cascade' })
+  admin!: Admin;
+
+  @OneToOne(() => Resident, { deleteRule: 'cascade' })
+  resident!: Resident;
 }

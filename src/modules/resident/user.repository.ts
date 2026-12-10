@@ -1,6 +1,6 @@
 import { EntityRepository } from '@mikro-orm/postgresql';
 import { Injectable } from '@nestjs/common';
-import { Barber } from './entities/barber.entity';
+import { Barber } from './entities/resident.entity';
 
 export interface PersonListFilters {
   search?: string;

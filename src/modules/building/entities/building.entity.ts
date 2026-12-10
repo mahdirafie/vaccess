@@ -1,29 +1,26 @@
-import { Entity, Property, OptionalProps, Unique } from '@mikro-orm/core';
+import {
+  Entity,
+  Property,
+  OptionalProps,
+  ManyToMany,
+  Collection,
+} from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
+import { Manager } from '../../manager/entities/manager.entity';
 
-@Entity({ tableName: 'salons' })
-@Unique({ properties: ['phone'] })
+@Entity({ tableName: 'buildings' })
 export class Building extends BaseEntity {
-  [OptionalProps]!: 'createdAt' | 'gender';
+  [OptionalProps]!: 'createdAt';
 
   @Property({ nullable: false })
   name!: string;
 
-  @Property()
-  nameFa!: string;
+  @Property({ type: 'int' })
+  floorCount!: number;
 
   @Property()
   address!: string;
 
-  @Property()
-  lat!: string;
-
-  @Property()
-  long!: string;
-
-  @Property({ length: 11, type: 'string' })
-  phone!: string;
-
-  @Property({ default: true })
-  gender!: boolean;
+  @ManyToMany(() => Manager, (manager) => manager.buildings)
+  managers = new Collection<Manager>(this);
 }

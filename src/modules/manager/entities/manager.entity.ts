@@ -1,27 +1,13 @@
-import {
-  Entity,
-  Property,
-  OptionalProps,
-  Unique,
-  ManyToOne,
-} from '@mikro-orm/core';
+import { Collection, Entity, ManyToMany, OneToOne } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import { Building } from '../../building/entities/building.entity';
+import { User } from '../../user/entities/user.entity';
 
 @Entity({ tableName: 'managers' })
-@Unique({ properties: ['phone'] })
-export class SalonOwner extends BaseEntity {
-  [OptionalProps]!: 'createdAt';
+export class Manager extends BaseEntity {
+  @OneToOne(() => User, { deleteRule: 'cascade' })
+  user!: User;
 
-  @ManyToOne(() => Building, { deleteRule: 'cascade' })
-  building!: Building;
-
-  @Property({ nullable: true })
-  firstName!: string | null;
-
-  @Property({ nullable: true })
-  lastName!: string | null;
-
-  @Property({ length: 11, type: 'string' })
-  phone!: string;
+  @ManyToMany(() => Building, (building) => building.managers)
+  buildings = new Collection<Building>(this);
 }

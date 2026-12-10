@@ -16,7 +16,7 @@ import { Otp } from '../entities/otp.entity';
 import { RoleEnum } from '../enum/role.enum';
 import { User } from '../../user/entities/user.entity';
 import { Admin } from '../../admin/entities/admin.entity';
-import { Barber } from '../../resident/entities/barber.entity';
+import { Barber } from '../../resident/entities/resident.entity';
 import { SalonOwner } from '../../manager/entities/manager.entity';
 import { AuthUser } from '../interface/auth.interface';
 
