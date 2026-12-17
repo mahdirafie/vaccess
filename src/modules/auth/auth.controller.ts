@@ -29,81 +29,81 @@ export class AuthController {
     private readonly authCookieService: AuthCookieService,
   ) {}
 
-  @Post(':role/request-otp')
-  @ApiParam({
-    name: 'role',
-    enum: RolePath,
-    description: 'Account type requesting the verification code',
-  })
-  requestOtp(
-    @Param('role', new ParseEnumPipe(RolePath)) rolePath: RolePath,
-    @Body() dto: RequestOtpDto,
-  ) {
-    return this.authService.requestOtp(ROLE_PATH_TO_ROLE[rolePath], dto.phone);
-  }
+  // @Post(':role/request-otp')
+  // @ApiParam({
+  //   name: 'role',
+  //   enum: RolePath,
+  //   description: 'Account type requesting the verification code',
+  // })
+  // requestOtp(
+  //   @Param('role', new ParseEnumPipe(RolePath)) rolePath: RolePath,
+  //   @Body() dto: RequestOtpDto,
+  // ) {
+  //   return this.authService.requestOtp(ROLE_PATH_TO_ROLE[rolePath], dto.phone);
+  // }
 
-  @Post(':role/verify-otp')
-  @ApiParam({
-    name: 'role',
-    enum: RolePath,
-    description: 'Account type verifying the code',
-  })
-  async verifyOtp(
-    @Param('role', new ParseEnumPipe(RolePath)) rolePath: RolePath,
-    @Body() dto: VerifyOtpDto,
-    @Res({ passthrough: true }) res: Response,
-  ) {
-    const { accessToken, refreshToken, user } =
-      await this.authService.verifyOtp(
-        ROLE_PATH_TO_ROLE[rolePath],
-        dto.phone,
-        dto.otp,
-      );
+  // @Post(':role/verify-otp')
+  // @ApiParam({
+  //   name: 'role',
+  //   enum: RolePath,
+  //   description: 'Account type verifying the code',
+  // })
+  // async verifyOtp(
+  //   @Param('role', new ParseEnumPipe(RolePath)) rolePath: RolePath,
+  //   @Body() dto: VerifyOtpDto,
+  //   @Res({ passthrough: true }) res: Response,
+  // ) {
+  //   const { accessToken, refreshToken, user } =
+  //     await this.authService.verifyOtp(
+  //       ROLE_PATH_TO_ROLE[rolePath],
+  //       dto.phone,
+  //       dto.otp,
+  //     );
 
-    this.authCookieService.setAuthCookies(res, accessToken, refreshToken);
+  //   this.authCookieService.setAuthCookies(res, accessToken, refreshToken);
 
-    return { user };
-  }
+  //   return { user };
+  // }
 
-  @Post('refresh-token')
-  async refreshToken(
-    @Req() req: Request,
-    @Res({ passthrough: true }) res: Response,
-  ) {
-    const refreshToken = this.authCookieService.getRefreshToken(req);
+  // @Post('refresh-token')
+  // async refreshToken(
+  //   @Req() req: Request,
+  //   @Res({ passthrough: true }) res: Response,
+  // ) {
+  //   const refreshToken = this.authCookieService.getRefreshToken(req);
 
-    if (!refreshToken) {
-      throw new UnauthorizedException('Refresh token not found');
-    }
+  //   if (!refreshToken) {
+  //     throw new UnauthorizedException('Refresh token not found');
+  //   }
 
-    try {
-      const {
-        accessToken,
-        refreshToken: newRefreshToken,
-        user,
-      } = await this.authService.refreshToken(refreshToken);
+  //   try {
+  //     const {
+  //       accessToken,
+  //       refreshToken: newRefreshToken,
+  //       user,
+  //     } = await this.authService.refreshToken(refreshToken);
 
-      this.authCookieService.setAuthCookies(res, accessToken, newRefreshToken);
+  //     this.authCookieService.setAuthCookies(res, accessToken, newRefreshToken);
 
-      return { user };
-    } catch (error) {
-      this.authCookieService.clearAuthCookies(res);
-      throw error;
-    }
-  }
+  //     return { user };
+  //   } catch (error) {
+  //     this.authCookieService.clearAuthCookies(res);
+  //     throw error;
+  //   }
+  // }
 
-  @Post('logout')
-  async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
-    const refreshToken = this.authCookieService.getRefreshToken(req);
-    const result = await this.authService.logout(refreshToken);
-    this.authCookieService.clearAuthCookies(res);
+  // @Post('logout')
+  // async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response) {
+  //   const refreshToken = this.authCookieService.getRefreshToken(req);
+  //   const result = await this.authService.logout(refreshToken);
+  //   this.authCookieService.clearAuthCookies(res);
 
-    return result;
-  }
+  //   return result;
+  // }
 
-  @UseGuards(JwtAuthGuard)
-  @Get('me')
-  me(@User() user: AccessTokenPayload) {
-    return { user };
-  }
+  // @UseGuards(JwtAuthGuard)
+  // @Get('me')
+  // me(@User() user: AccessTokenPayload) {
+  //   return { user };
+  // }
 }

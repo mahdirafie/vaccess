@@ -21,6 +21,8 @@ export class Building extends BaseEntity {
   @Property()
   address!: string;
 
-  @ManyToMany(() => Manager, (manager) => manager.buildings)
+  @ManyToMany(() => Manager, (manager) => manager.buildings, {
+    mappedBy: 'buildings',
+  })
   managers = new Collection<Manager>(this);
 }

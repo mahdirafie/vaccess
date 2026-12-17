@@ -9,6 +9,6 @@ import { AuthCookieService } from '../auth/provider/auth-cookie.service';
 @Module({
   imports: [MikroOrmModule.forFeature([User])],
   controllers: [UserController],
-  providers: [UserRepository, UserService, AuthCookieService],
+  providers: [UserService, AuthCookieService],
 })
 export class UserModule {}

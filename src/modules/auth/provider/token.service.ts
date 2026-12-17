@@ -9,12 +9,13 @@ import { ConfigService } from '@nestjs/config';
 import { EntityManager } from '@mikro-orm/postgresql';
 import { RefreshToken } from '../entities/refresh-token.entity';
 import { Building } from '../../building/entities/building.entity';
-import { RoleEnum } from '../enum/role.enum';
+// import { RoleEnum } from '../enum/role.enum';
 import {
   AccessTokenPayload,
   CreateTokens,
   TokenPair,
 } from '../interface/auth.interface';
+import { RoleEnum } from '../enum/role.enum';
 
 @Injectable()
 export class TokenService {
@@ -35,33 +36,24 @@ export class TokenService {
   }
 
   async createTokens({
-    personId,
+    userId,
     role,
-    salonId,
   }: CreateTokens): Promise<TokenPair> {
-    if (
-      (role === RoleEnum.Barber || role === RoleEnum.SalonOwner) &&
-      !salonId
-    ) {
-      throw new BadRequestException('Salon id is required for this role');
-    }
 
-    const accessToken = this.createAccessToken({ personId, role, salonId });
+    const accessToken = this.createAccessToken({ userId, role });
     const refreshToken = await this.createAndStoreRefreshToken(
-      personId,
+      userId,
       role,
-      salonId,
     );
 
     return { accessToken, refreshToken };
   }
 
-  private createAccessToken({ personId, role, salonId }: CreateTokens): string {
+  private createAccessToken({ userId, role }: CreateTokens): string {
     const payload: AccessTokenPayload = {
-      sub: personId,
+      sub: userId,
       role,
       type: 'access',
-      ...(salonId ? { salonId } : {}),
     };
 
     return this.jwtService.sign(payload, {
@@ -70,9 +62,8 @@ export class TokenService {
   }
 
   private async createAndStoreRefreshToken(
-    personId: string,
+    userId: string,
     role: RoleEnum,
-    salonId?: string,
   ): Promise<string> {
     const refreshToken = randomBytes(64).toString('hex');
     const expireAt = new Date(
@@ -81,9 +72,8 @@ export class TokenService {
 
     const record = this.em.create(RefreshToken, {
       hashedToken: this.hashRefreshToken(refreshToken),
-      personId,
+      userId,
       role,
-      building: salonId ? this.em.getReference(Building, salonId) : null,
       expireAt,
     });
 
@@ -96,7 +86,6 @@ export class TokenService {
     const record = await this.em.findOne(
       RefreshToken,
       { hashedToken: this.hashRefreshToken(refreshToken) },
-      { populate: ['building'] },
     );
 
     if (!record) {

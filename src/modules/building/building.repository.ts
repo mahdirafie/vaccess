@@ -1,6 +1,6 @@
 import { EntityRepository } from '@mikro-orm/postgresql';
 import { Injectable } from '@nestjs/common';
-import { Barber } from './entities/resident.entity';
+import { Building } from './entities/building.entity';
 
 export interface PersonListFilters {
   search?: string;
@@ -16,7 +16,7 @@ export interface PersonCursor {
 }
 
 @Injectable()
-export class UserRepository extends EntityRepository<Barber> {
+export class BuildingRepository extends EntityRepository<Building> {
   // constructor(private readonly entityManager: EntityManager) {}
 
   async findAllPaginated(

@@ -8,6 +8,8 @@ export class Manager extends BaseEntity {
   @OneToOne(() => User, { deleteRule: 'cascade' })
   user!: User;
 
-  @ManyToMany(() => Building, (building) => building.managers)
+  @ManyToMany(() => Building, (building) => building.managers, {
+    owner: true
+  })
   buildings = new Collection<Building>(this);
 }

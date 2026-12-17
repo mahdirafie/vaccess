@@ -7,7 +7,7 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
-import { EntityManager } from '@mikro-orm/postgresql';
+import { EntityManager, FilterQuery } from '@mikro-orm/postgresql';
 import { ConfigService } from '@nestjs/config';
 import { UtilService } from '../../util/util.service';
 import { SmsService } from '../../notification/sms.service';
@@ -16,8 +16,8 @@ import { Otp } from '../entities/otp.entity';
 import { RoleEnum } from '../enum/role.enum';
 import { User } from '../../user/entities/user.entity';
 import { Admin } from '../../admin/entities/admin.entity';
-import { Barber } from '../../resident/entities/resident.entity';
-import { SalonOwner } from '../../manager/entities/manager.entity';
+import { Resident } from '../../resident/entities/resident.entity';
+import { Manager } from '../../manager/entities/manager.entity';
 import { AuthUser } from '../interface/auth.interface';
 
 @Injectable()
@@ -54,7 +54,7 @@ export class AuthService {
 
   async requestOtp(role: RoleEnum, phone: string) {
     const normalizedPhone = this.utilService.normalizePhone(phone);
-    const person = await this.findPersonByRole(role, {
+    const person = await this.findPersonByRoleAndPhoneID(role, {
       phone: normalizedPhone,
     });
 
@@ -122,7 +122,7 @@ export class AuthService {
 
   async verifyOtp(role: RoleEnum, phone: string, otp: string) {
     const normalizedPhone = this.utilService.normalizePhone(phone);
-    const person = await this.findPersonByRole(role, {
+    const person = await this.findPersonByRoleAndPhoneID(role, {
       phone: normalizedPhone,
     });
 
@@ -133,9 +133,8 @@ export class AuthService {
     await this.consumeOtp(normalizedPhone, role, otp);
 
     const tokens = await this.tokenService.createTokens({
-      personId: person.id,
+      userId: person.userId,
       role,
-      salonId: person.salonId,
     });
 
     return { ...tokens, user: person };
@@ -150,8 +149,8 @@ export class AuthService {
       throw new UnauthorizedException('Refresh token has expired');
     }
 
-    const person = await this.findPersonByRole(storedToken.role, {
-      id: storedToken.personId,
+    const person = await this.findPersonByRoleAndPhoneID(storedToken.role, {
+      id: storedToken.userId,
     });
 
     if (!person) {
@@ -160,9 +159,8 @@ export class AuthService {
     }
 
     const tokens = await this.tokenService.createTokens({
-      personId: person.id,
+      userId: person.userId,
       role: person.role,
-      salonId: person.salonId,
     });
 
     // Rotate: the old refresh token can not be used again.
@@ -203,13 +201,6 @@ export class AuthService {
     if (!this.otpMatches(otp, otpRecord.otpHash)) {
       otpRecord.retryCount += 1;
 
-      if (otpRecord.retryCount >= this.maxAttempts) {
-        await this.em.removeAndFlush(otpRecord);
-        throw new BadRequestException(
-          'Too many invalid attempts. Request a new code.',
-        );
-      }
-
       await this.em.flush();
       throw new BadRequestException('Invalid verification code');
     }
@@ -217,46 +208,28 @@ export class AuthService {
     await this.em.removeAndFlush(otpRecord);
   }
 
-  private async findPersonByRole(
+  private async findPersonByRoleAndPhoneID(
     role: RoleEnum,
-    identifier: { phone: string } | { id: string },
+    identifier: { phone: string } | {id: string},
   ): Promise<AuthUser | null> {
     switch (role) {
-      case RoleEnum.Admin: {
-        const admin = await this.em.findOne(Admin, identifier);
-        return admin ? { id: admin.id, role } : null;
+      case RoleEnum.ADMIN: {
+        const admin = await this.em.findOne(Admin, identifier as FilterQuery<Admin>);
+        return admin ? { userId: admin.id, role } : null;
       }
-      case RoleEnum.Barber: {
-        const barber = await this.em.findOne(Barber, identifier, {
-          populate: ['building'],
-        });
-        if (!barber) {
+      case RoleEnum.MANAGER: {
+        const manager = await this.em.findOne(Manager, identifier as FilterQuery<Manager>);
+        if (!manager) {
           return null;
         }
-        if (!barber.building) {
-          throw new BadRequestException(
-            'Barber account is not linked to a building',
-          );
-        }
-        return { id: barber.id, role, salonId: barber.building.id };
+        return { userId: manager.id, role};
       }
-      case RoleEnum.SalonOwner: {
-        const owner = await this.em.findOne(SalonOwner, identifier, {
-          populate: ['building'],
-        });
+      case RoleEnum.RESIDENT: {
+        const owner = await this.em.findOne(Resident, identifier as FilterQuery<Resident>);
         if (!owner) {
           return null;
         }
-        if (!owner.building) {
-          throw new BadRequestException(
-            'Manager account is not linked to a building',
-          );
-        }
-        return { id: owner.id, role, salonId: owner.building.id };
-      }
-      case RoleEnum.User: {
-        const user = await this.em.findOne(User, identifier);
-        return user ? { id: user.id, role } : null;
+        return { userId: owner.id, role};
       }
       default:
         return null;

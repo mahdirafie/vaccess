@@ -1,12 +1,12 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PersonListQueryDto } from './dto/users-list-query.dto';
-import { UserRepository } from './user.repository';
+import { BuildingRepository } from './building.repository';
 import { EntityManager } from '@mikro-orm/postgresql';
 
 @Injectable()
-export class UserService {
+export class BuildingService {
   constructor(
-    private readonly userRepository: UserRepository,
+    private readonly userRepository: BuildingRepository,
     private readonly em: EntityManager,
   ) {}
 
@@ -16,9 +16,9 @@ export class UserService {
   }
 
   async findOneByPhoneOrFail(phone: string) {
-    const user = await this.userRepository.findOne({ phone });
-    if (!user) {
-      throw new BadRequestException('USer not found!');
-    }
+    // const user = await this.userRepository.findOne({ phone });
+    // if (!user) {
+    //   throw new BadRequestException('USer not found!');
+    // }
   }
 }

@@ -9,8 +9,9 @@ import { BaseEntity } from '../../../common/entity/base.entity';
 import { Manager } from '../../manager/entities/manager.entity';
 import { Admin } from '../../admin/entities/admin.entity';
 import { Resident } from '../../resident/entities/resident.entity';
+import { UserRepository } from '../user.repository';
 
-@Entity({ tableName: 'users' })
+@Entity({ tableName: 'users', repository: () => UserRepository})
 @Unique({ properties: ['phone'] })
 export class User extends BaseEntity {
   [OptionalProps]!: 'createdAt' | 'gender';
@@ -24,12 +25,12 @@ export class User extends BaseEntity {
   @Property({ length: 11, type: 'string' })
   phone!: string;
 
-  @OneToOne(() => Manager, { deleteRule: 'cascade' })
-  manager!: Manager;
+  // @OneToOne(() => Manager, { deleteRule: 'cascade' })
+  // manager!: Manager;
 
-  @OneToOne(() => Admin, { deleteRule: 'cascade' })
-  admin!: Admin;
+  // @OneToOne(() => Admin, { deleteRule: 'cascade' })
+  // admin!: Admin;
 
-  @OneToOne(() => Resident, { deleteRule: 'cascade' })
-  resident!: Resident;
+  // @OneToOne(() => Resident, { deleteRule: 'cascade' })
+  // resident!: Resident;
 }

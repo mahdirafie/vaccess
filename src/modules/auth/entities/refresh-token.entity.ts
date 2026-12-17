@@ -13,11 +13,8 @@ import { Building } from '../../building/entities/building.entity';
 export class RefreshToken extends BaseEntity {
   [OptionalProps]?: 'createdAt' | 'salon';
 
-  @ManyToOne(() => Building, { nullable: true, deleteRule: 'cascade' })
-  building?: Building | null;
-
   @Property({ type: 'string', length: 26 })
-  personId!: string;
+  userId!: string;
 
   @Enum(() => RoleEnum)
   role!: RoleEnum;

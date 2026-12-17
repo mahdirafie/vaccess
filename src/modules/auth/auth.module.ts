@@ -11,8 +11,8 @@ import { JwtAuthGuard } from './guards/auth.guard';
 import { RolesGuard } from './guards/roles.guard';
 import { User } from '../user/entities/user.entity';
 import { Admin } from '../admin/entities/admin.entity';
-import { Barber } from '../resident/entities/resident.entity';
-import { SalonOwner } from '../manager/entities/manager.entity';
+import { Resident } from '../resident/entities/resident.entity';
+import { Manager } from '../manager/entities/manager.entity';
 
 @Module({
   controllers: [AuthController],
@@ -37,8 +37,8 @@ import { SalonOwner } from '../manager/entities/manager.entity';
       RefreshToken,
       User,
       Admin,
-      Barber,
-      SalonOwner,
+      Resident,
+      Manager,
     ]),
   ],
 })

@@ -2,9 +2,8 @@ import { Request } from 'express';
 import { RoleEnum } from '../enum/role.enum';
 
 export interface CreateTokens {
-  personId: string;
+  userId: string;
   role: RoleEnum;
-  salonId?: string;
 }
 
 export interface TokenPair {
@@ -15,7 +14,6 @@ export interface TokenPair {
 export interface AccessTokenPayload {
   sub: string;
   role: RoleEnum;
-  salonId?: string;
   type: 'access';
 }
 
@@ -24,7 +22,6 @@ export interface AuthenticatedRequest extends Request {
 }
 
 export interface AuthUser {
-  id: string;
+  userId: string;
   role: RoleEnum;
-  salonId?: string;
 }

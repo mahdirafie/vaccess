@@ -16,9 +16,9 @@ export class AdminService {
   }
 
   async findOneByPhoneOrFail(phone: string) {
-    const admin = await this.adminRepository.findOne({ phone });
-    if (!admin) {
-      throw new BadRequestException('USer not found!');
-    }
+    // const admin = await this.adminRepository.findOne({ phone });
+    // if (!admin) {
+    //   throw new BadRequestException('USer not found!');
+    // }
   }
 }

@@ -1,6 +1,5 @@
 export enum RoleEnum {
-  Admin = 'ADMIN',
-  User = 'USER',
-  SalonOwner = 'SALON_OWNER',
-  Barber = 'BARBER',
+  ADMIN = 'ADMIN',
+  MANAGER = 'MANAGER',
+  RESIDENT = 'RESIDENT',
 }

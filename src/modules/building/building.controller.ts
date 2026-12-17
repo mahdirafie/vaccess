@@ -1,13 +1,13 @@
 import { Controller, Get, Query } from '@nestjs/common';
-import { UserService } from './user.service';
+import { BuildingService } from './building.service';
 import { PersonListQueryDto } from './dto/users-list-query.dto';
 
 @Controller('user')
-export class UserController {
-  constructor(private readonly userService: UserService) {}
+export class BuildingController {
+  constructor(private readonly buildingService: BuildingService) {}
 
   @Get()
   findAll(@Query() filters: PersonListQueryDto) {
-    return this.userService.findAll(filters);
+    return this.buildingService.findAll(filters);
   }
 }
