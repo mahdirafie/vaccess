@@ -3,7 +3,7 @@ import { ManagerService } from './manager.service';
 import { PersonListQueryDto } from './dto/users-list-query.dto';
 import { ManagerBuildingDTO } from './dto/manager-building.dto';
 
-@Controller('user')
+@Controller('manager')
 export class ManagerController {
   constructor(private readonly managerService: ManagerService) {}
 
