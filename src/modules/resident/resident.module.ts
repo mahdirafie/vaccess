@@ -11,4 +11,4 @@ import { Resident } from './entities/resident.entity';
   controllers: [ResidentController],
   providers: [ResidentRepository, ResidentService, AuthCookieService],
 })
-export class UserModule {}
+export class ResidentModule {}

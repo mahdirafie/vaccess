@@ -11,6 +11,10 @@ import { AuthModule } from './modules/auth/auth.module';
 import { UtilModule } from './modules/util/util.module';
 import { NotificationModule } from './modules/notification/notification.module';
 import { jwtConfig } from './config/jwt.config';
+import { ManagerModule } from './modules/manager/manager.module';
+import { ResidentModule } from './modules/resident/resident.module';
+import { AdminModule } from './modules/admin/admin.module';
+import { BuildingModule } from './modules/building/building.module';
 
 @Module({
   imports: [
@@ -33,6 +37,10 @@ import { jwtConfig } from './config/jwt.config';
     AuthModule,
     UtilModule,
     NotificationModule,
+    ManagerModule,
+    ResidentModule,
+    AdminModule,
+    BuildingModule
   ],
   controllers: [AppController],
   providers: [],
