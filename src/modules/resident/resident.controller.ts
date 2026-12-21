@@ -10,4 +10,6 @@ export class ResidentController {
   findAll(@Query() filters: PersonListQueryDto) {
     return this.residentService.findAll(filters);
   }
+
+  // UPDATE RESIDENT INFORMATION BY RESIDENT AND MANAGER AND ADMIN
 }

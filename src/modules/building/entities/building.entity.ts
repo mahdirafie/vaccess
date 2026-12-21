@@ -4,9 +4,12 @@ import {
   OptionalProps,
   ManyToMany,
   Collection,
+  OneToMany,
+  Cascade,
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import { Manager } from '../../manager/entities/manager.entity';
+import { Unit } from './unit.entity';
 
 @Entity({ tableName: 'buildings' })
 export class Building extends BaseEntity {
@@ -25,4 +28,7 @@ export class Building extends BaseEntity {
     mappedBy: 'buildings',
   })
   managers = new Collection<Manager>(this);
+
+  @OneToMany(() => Unit, (unit) => unit.building, { cascade: [Cascade.PERSIST, Cascade.REMOVE] })
+  units = new Collection<Unit>(this);
 }

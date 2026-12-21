@@ -10,4 +10,6 @@ export class ManagerController {
   findAll(@Query() filters: PersonListQueryDto) {
     return this.managerService.findAll(filters);
   }
+
+  // 
 }

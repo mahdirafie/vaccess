@@ -1,41 +1,54 @@
-// import { MikroORM } from '@mikro-orm/postgresql';
-// import ormConfig from '../../config/mikro-orm.config';
-// import { Admin } from '../../modules/admin/entities/admin.entity';
 
-// const ADMINS = [
-//   { firstName: 'Admin', lastName: 'One', phone: '09362532122' },
-//   { firstName: 'Admin', lastName: 'Two', phone: '09043476782' },
-//   { firstName: 'Admin', lastName: 'Three', phone: '09196183291' },
-// ] as const;
+import { MikroORM } from '@mikro-orm/postgresql';
+import ormConfig from '../../config/mikro-orm.config';
+import { Admin } from '../../modules/admin/entities/admin.entity';
+import { User } from '../../modules/user/entities/user.entity';
 
-// async function seedAdmins() {
-//   const orm = await MikroORM.init(ormConfig);
-//   const em = orm.em.fork();
+const ADMINS = [
+    { firstName: 'MAHDI', lastName: 'RAFIE', phone: '09188931775' },
+] as const;
 
-//   try {
-//     for (const adminData of ADMINS) {
-//       const existing = await em.findOne(Admin, { phone: adminData.phone });
+async function seedAdmins() {
+    const orm = await MikroORM.init(ormConfig);
+    const em = orm.em.fork();
 
-//       if (existing) {
-//         em.assign(existing, {
-//           firstName: adminData.firstName,
-//           lastName: adminData.lastName,
-//         });
-//         console.log(`Updated admin ${adminData.phone}`);
-//       } else {
-//         em.create(Admin, { ...adminData });
-//         console.log(`Created admin ${adminData.phone}`);
-//       }
-//     }
+    try {
+        for (const adminData of ADMINS) {
+            let user = await em.findOne(User, {
+                phone: adminData.phone,
+            });
 
-//     await em.flush();
-//     console.log(`Seeded ${ADMINS.length} admins.`);
-//   } finally {
-//     await orm.close(true);
-//   }
-// }
+            if (!user) {
+                console.log(`User ${adminData.phone} not found. Creating a new one.`);
+                user = em.create(User, { firstName: adminData.firstName, 
+                    lastName: adminData.lastName,
+                    phone: adminData.phone });
+            }
 
-// void seedAdmins().catch((error: unknown) => {
-//   console.error(error);
-//   process.exitCode = 1;
-// });
+            const existing = await em.findOne(Admin, { user });
+
+            if (existing) {
+                em.assign(user, {
+                    firstName: adminData.firstName,
+                    lastName: adminData.lastName,
+                });
+
+                console.log(`Updated admin ${adminData.phone}`);
+            } else {
+                em.create(Admin, { user });
+
+                console.log(`Created admin ${adminData.phone}`);
+            }
+        }
+
+        await em.flush();
+        console.log(`Seeded ${ADMINS.length} admins.`);
+    } finally {
+        await orm.close(true);
+    }
+}
+
+void seedAdmins().catch((error: unknown) => {
+    console.error(error);
+    process.exitCode = 1;
+});
