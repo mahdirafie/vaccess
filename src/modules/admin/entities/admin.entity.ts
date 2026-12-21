@@ -1,4 +1,4 @@
-import { Entity, OptionalProps, OneToOne } from '@mikro-orm/core';
+import { Entity, OptionalProps, OneToOne, Property } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import { User } from '../../user/entities/user.entity';
 

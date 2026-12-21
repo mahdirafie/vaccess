@@ -102,8 +102,6 @@ export class AuthController {
     return result;
   }
 
-  // @Post('login')
-
   @UseGuards(JwtAuthGuard)
   @Get('me')
   me(@User() user: AccessTokenPayload) {

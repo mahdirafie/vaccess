@@ -1,6 +1,7 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query } from '@nestjs/common';
 import { ManagerService } from './manager.service';
 import { PersonListQueryDto } from './dto/users-list-query.dto';
+import { ManagerBuildingDTO } from './dto/manager-building.dto';
 
 @Controller('user')
 export class ManagerController {
@@ -11,5 +12,8 @@ export class ManagerController {
     return this.managerService.findAll(filters);
   }
 
-  // 
+  @Post('create/manager-building')
+  create(@Body() dto: ManagerBuildingDTO) {
+    return this.managerService.createManagerAndBuilding(dto);
+  }
 }

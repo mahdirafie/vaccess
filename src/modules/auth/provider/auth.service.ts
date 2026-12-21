@@ -4,6 +4,7 @@ import {
   HttpStatus,
   Injectable,
   Logger,
+  NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
 import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
@@ -58,10 +59,11 @@ export class AuthService {
       phone: normalizedPhone,
     });
 
+    console.log(person);
+
     // Do not reveal whether an account exists for this phone number.
     if (!person) {
-      this.logger.warn(`OTP requested for an unregistered ${role} account`);
-      return this.otpRequestResponse();
+      throw new HttpException('No USer found iwth this information!', HttpStatus.BAD_REQUEST);
     }
 
     const now = new Date();
@@ -139,10 +141,6 @@ export class AuthService {
 
     return { ...tokens, user: person };
   }
-
-  // async loginAdmin(phone: string, password: string) {
-  //   .
-  // }
 
   async refreshToken(refreshToken: string) {
     const storedToken =
@@ -224,7 +222,9 @@ export class AuthService {
       }
       case RoleEnum.MANAGER: {
         const user = await this.em.findOne(User, identifier as FilterQuery<User>);
+        console.log(user);
         const manager = await this.em.findOne(Manager, {user});
+        console.log(manager);
         if (!manager) {
           return null;
         }

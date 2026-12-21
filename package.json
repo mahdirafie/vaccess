@@ -11,7 +11,7 @@
     "db:drop": "npx mikro-orm schema:drop --run --config ./src/config/mikro-orm.config.js",
     "db:refresh": "npm run db:drop && npm run db:create ",
     "db:reset": "npm run db:drop && npm run db:create && npm run migration:up && npm run db:seed",
-    "db:seed": "npm run seed:admins seed:managers seed:residents",
+    "db:seed": "npm run seed:admins && npm run seed:managers && npm run seed:residents",
     "seed:admins": "npm run build && node dist/database/seeders/seed-admins.js",
     "seed:managers": "npm run build && node dist/database/seeders/seed-managers.js",
     "seed:residents": "npm run build && node dist/database/seeders/seed-residents.js",

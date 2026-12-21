@@ -46,7 +46,7 @@ async function seedResidents() {
         }
 
         await em.flush();
-        console.log(`Seeded ${Resident.length} residents.`);
+        console.log(`Seeded ${RESIDENTS.length} residents.`);
     } finally {
         await orm.close(true);
     }

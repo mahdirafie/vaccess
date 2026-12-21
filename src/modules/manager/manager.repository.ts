@@ -1,6 +1,9 @@
 import { EntityRepository } from '@mikro-orm/postgresql';
-import { Injectable } from '@nestjs/common';
+import { HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { Manager } from './entities/manager.entity';
+import { ManagerBuildingDTO } from './dto/manager-building.dto';
+import { User } from '../auth/decorator/user.decorator';
+import { CreateManagerDTO } from './dto/create-manager.dto';
 
 export interface PersonListFilters {
   search?: string;
@@ -111,5 +114,40 @@ export class ManagerRepository extends EntityRepository<Manager> {
         nextCursor,
       },
     };
+  }
+
+  async findByPhone(phone: string) {
+    return this.getEntityManager().findOne(Manager, {
+      user: {
+        phone,
+      },
+    });
+  }
+
+  async createManager(dto: CreateManagerDTO) {
+    const em = this.getEntityManager();
+
+    // Check whether the phone number already exists
+    const existingUser = await em.findOne(User, {
+      phone: dto.phone,
+    });
+
+    if (existingUser) {
+      throw new HttpException('A USER WITH THIS PHONE NUMBER ALREADY EXISTS!', HttpStatus.BAD_REQUEST);
+    }
+
+    const user = em.create(User, {
+      firstName: dto.fname,
+      lastName: dto.lname,
+      phone: dto.phone,
+    });
+
+    const manager = em.create(Manager, {
+      user,
+    });
+
+    await em.flush();
+
+    return manager;
   }
 }

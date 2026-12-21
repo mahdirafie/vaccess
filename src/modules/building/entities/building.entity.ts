@@ -15,14 +15,14 @@ import { Unit } from './unit.entity';
 export class Building extends BaseEntity {
   [OptionalProps]!: 'createdAt';
 
-  @Property({ nullable: false })
+  @Property({ type: 'string', nullable: false })
   name!: string;
 
   @Property({ type: 'int' })
   floorCount!: number;
 
-  @Property()
-  address!: string;
+  @Property({type: 'string', nullable: true})
+  address?: string;
 
   @ManyToMany(() => Manager, (manager) => manager.buildings, {
     mappedBy: 'buildings',
@@ -31,4 +31,10 @@ export class Building extends BaseEntity {
 
   @OneToMany(() => Unit, (unit) => unit.building, { cascade: [Cascade.PERSIST, Cascade.REMOVE] })
   units = new Collection<Unit>(this);
+
+  @Property({type: 'string'})
+  city!: string;
+
+  @Property({type: 'string'})
+  province!: string;
 }
