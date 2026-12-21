@@ -140,6 +140,10 @@ export class AuthService {
     return { ...tokens, user: person };
   }
 
+  // async loginAdmin(phone: string, password: string) {
+  //   .
+  // }
+
   async refreshToken(refreshToken: string) {
     const storedToken =
       await this.tokenService.findRefreshTokenOrFail(refreshToken);
@@ -214,22 +218,25 @@ export class AuthService {
   ): Promise<AuthUser | null> {
     switch (role) {
       case RoleEnum.ADMIN: {
-        const admin = await this.em.findOne(Admin, identifier as FilterQuery<Admin>);
+        const user = await this.em.findOne(User, identifier as FilterQuery<User>);
+        const admin = await this.em.findOne(Admin, {user});
         return admin ? { userId: admin.id, role } : null;
       }
       case RoleEnum.MANAGER: {
-        const manager = await this.em.findOne(Manager, identifier as FilterQuery<Manager>);
+        const user = await this.em.findOne(User, identifier as FilterQuery<User>);
+        const manager = await this.em.findOne(Manager, {user});
         if (!manager) {
           return null;
         }
         return { userId: manager.id, role};
       }
       case RoleEnum.RESIDENT: {
-        const owner = await this.em.findOne(Resident, identifier as FilterQuery<Resident>);
-        if (!owner) {
+        const user = await this.em.findOne(User, identifier as FilterQuery<User>);
+        const resident = await this.em.findOne(Resident, {user});
+        if (!resident) {
           return null;
         }
-        return { userId: owner.id, role};
+        return { userId: resident.id, role};
       }
       default:
         return null;
