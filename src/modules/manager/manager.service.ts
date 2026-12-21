@@ -37,9 +37,8 @@ export class ManagerService {
       });
 
       if (existing) {
-        throw new BadRequestException(
-          'A Manager with this phone already exists!',
-        );
+        throw new HttpException("A MANAGER WITH THIS PHONE NUMBER ALREADY EXISTS!",
+          HttpStatus.BAD_REQUEST);
       }
 
       // 2. Check whether the phone belongs to another user
@@ -48,7 +47,8 @@ export class ManagerService {
       });
 
       if (existingUser) {
-        throw new HttpException("A USER WITH THIS PHONE NUMBER ALREADY EXISTS!", HttpStatus.BAD_REQUEST);
+        throw new HttpException("A USER WITH THIS PHONE NUMBER ALREADY EXISTS!",
+          HttpStatus.BAD_REQUEST);
       }
 
       // 3. Create User

@@ -1,3 +1,4 @@
+import { Type } from "class-transformer";
 import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class ManagerBuildingDTO {
@@ -25,6 +26,7 @@ export class ManagerBuildingDTO {
     @IsNotEmpty()
     provice!: string;
 
+    @Type(() => Number)
     @IsNumber()
     @IsNotEmpty()
     floorCount!: number;

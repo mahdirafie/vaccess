@@ -11,4 +11,4 @@ import { AuthCookieService } from '../auth/provider/auth-cookie.service';
   controllers: [ManagerController],
   providers: [ManagerRepository, ManagerService, AuthCookieService],
 })
-export class UserModule {}
+export class ManagerModule {}
