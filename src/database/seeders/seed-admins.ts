@@ -6,6 +6,7 @@ import { User } from '../../modules/user/entities/user.entity';
 
 const ADMINS = [
     { firstName: 'MAHDI', lastName: 'RAFIE', phone: '09188931775' },
+    { firstName: 'MORTEZA', lastName: 'MORTEZAEI', phone: '09362532122' },
 ] as const;
 
 async function seedAdmins() {

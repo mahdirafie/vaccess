@@ -102,7 +102,7 @@ export class AuthController {
     return result;
   }
 
-  @Post('login')
+  // @Post('login')
 
   @UseGuards(JwtAuthGuard)
   @Get('me')
