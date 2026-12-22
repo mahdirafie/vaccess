@@ -81,4 +81,18 @@ export class BuildingService {
       return { resident, unit, pivot };
     });
   }
+
+  async findUnitsByBuildingId(buildingId: string) {
+    const building = await this.em.findOne(Building, { id: buildingId }, {
+      populate: ['units']
+    });
+    if (!building) {
+      throw new HttpException("BUILDING NOT FOUND!", HttpStatus.NOT_FOUND);
+    }
+
+    return {
+      buildingId,
+      units: building.units
+    };
+  }
 }

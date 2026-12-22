@@ -1,4 +1,4 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Controller, Get, Headers, Query } from '@nestjs/common';
 import { BuildingService } from './building.service';
 import { PersonListQueryDto } from './dto/users-list-query.dto';
 
@@ -9,6 +9,11 @@ export class BuildingController {
   @Get()
   findAll(@Query() filters: PersonListQueryDto) {
     return this.buildingService.findAll(filters);
+  }
+
+  @Get('units')
+  findUnitsByBuildingId(@Headers('xbuilding_id') buildingId: string) {
+    return this.buildingService.findUnitsByBuildingId(buildingId);
   }
 
   // ONE API TO REGISTER A BUILDING
