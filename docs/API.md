@@ -29,7 +29,7 @@
 | POST | `/api/auth/{role}/verify-otp` | public | `{ phone, otp }`; sets cookies; returns `{ user }` |
 | POST | `/api/auth/refresh-token` | refresh cookie | Rotates refresh token; returns `{ user }` |
 | POST | `/api/auth/logout` | refresh cookie | Revokes refresh token; clears cookies |
-| GET | `/api/auth/me` | access cookie | Returns `{ user: <access payload> }` |
+| GET | `/api/auth/me` | access cookie | Manager/resident: `{ role, result }` with populated buildings or pivots |
 
 `{role}` ∈ `admin | barber | salon-owner | user` (`RolePath`, mapped to uppercase `RoleEnum`).
 

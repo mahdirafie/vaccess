@@ -284,7 +284,7 @@ export class AuthService {
         if (!manager) {
           throw new HttpException('MANAGER NOT FOUND!', HttpStatus.NOT_FOUND);
         }
-        return {manager, role};
+        return { role, result: manager };
       }
       case RoleEnum.RESIDENT: {
         const resident = await this.em.findOne(
@@ -297,8 +297,10 @@ export class AuthService {
         if (!resident) {
           throw new HttpException('RESIDENT NOT FOUND!', HttpStatus.NOT_FOUND);
         }
-        return {resident, role};
+        return { role, result: resident };
       }
+      default:
+        throw new HttpException('Unsupported role', HttpStatus.BAD_REQUEST);
     }
   }
 }

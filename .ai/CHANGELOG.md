@@ -2,6 +2,12 @@
 
 > Newest first. Record documentation, architecture, and implementation changes. Keep entries short: what changed, why, and any contract impact.
 
+## 2026-12-22 — `GET /auth/me` response shape
+
+**Changed**
+
+- `GET /api/auth/me` now returns `{ role, result }` where `result` is the manager or resident entity (with populated `buildings` or `pivots`), matching the building-management frontend parser.
+
 ## 2026-12-03 — Backend documentation baseline
 
 **Added**
