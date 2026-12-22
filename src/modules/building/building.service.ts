@@ -84,7 +84,7 @@ export class BuildingService {
 
   async findUnitsByBuildingId(buildingId: string) {
     const building = await this.em.findOne(Building, { id: buildingId }, {
-      populate: ['units']
+      populate: ['units.pivots.resident']
     });
     if (!building) {
       throw new HttpException("BUILDING NOT FOUND!", HttpStatus.NOT_FOUND);
