@@ -4,11 +4,11 @@ import { Manager } from './entities/manager.entity';
 import { ManagerService } from './manager.service';
 import { ManagerController } from './manager.controller';
 import { ManagerRepository } from './manager.repository';
-import { AuthCookieService } from '../auth/provider/auth-cookie.service';
+import { AuthModule } from '../auth/auth.module';
 
 @Module({
-  imports: [MikroOrmModule.forFeature([Manager])],
+  imports: [MikroOrmModule.forFeature([Manager]), AuthModule],
   controllers: [ManagerController],
-  providers: [ManagerRepository, ManagerService, AuthCookieService],
+  providers: [ManagerRepository, ManagerService],
 })
 export class ManagerModule {}

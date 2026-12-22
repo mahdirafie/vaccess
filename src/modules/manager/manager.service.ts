@@ -8,6 +8,7 @@ import {
 import { EntityManager } from '@mikro-orm/postgresql';
 
 import { ManagerRepository } from './manager.repository';
+import { ManagerAddBuildingDto } from './dto/manager-add-building.dto';
 import { ManagerBuildingDTO } from './dto/manager-building.dto';
 import { Manager } from './entities/manager.entity';
 import { User } from '../user/entities/user.entity';
@@ -26,13 +27,50 @@ export class ManagerService {
     return this.managerRepository.findAllPaginated(rest, cursor, limit);
   }
 
+  async addBuildingForManager(managerId: string, dto: ManagerAddBuildingDto) {
+    return this.em.transactional(async (em) => {
+      const manager = await em.findOne(
+        Manager,
+        { id: managerId },
+        { populate: ['buildings'] },
+      );
+
+      if (!manager) {
+        throw new HttpException('MANAGER NOT FOUND!', HttpStatus.NOT_FOUND);
+      }
+
+      const building = em.create(Building, {
+        name: dto.buildingName,
+        city: dto.city,
+        province: dto.provice,
+        floorCount: dto.floorCount,
+        address: dto.address,
+      });
+
+      manager.buildings.add(building);
+      await em.flush();
+
+      return { building, manager };
+    });
+  }
+
   async createManagerAndBuilding(dto: ManagerBuildingDTO) {
+    const fname = dto.fname?.trim();
+    const lname = dto.lname?.trim();
+    const phone = dto.phone?.trim();
+
+    if (!fname || !lname || !phone) {
+      throw new BadRequestException(
+        'Manager first name, last name, and phone are required',
+      );
+    }
+
     return this.em.transactional(async (em) => {
 
       // 1. Check whether a manager already exists
       const existing = await em.findOne(Manager, {
         user: {
-          phone: dto.phone,
+          phone,
         },
       });
 
@@ -43,7 +81,7 @@ export class ManagerService {
 
       // 2. Check whether the phone belongs to another user
       const existingUser = await em.findOne(User, {
-        phone: dto.phone,
+        phone,
       });
 
       if (existingUser) {
@@ -53,9 +91,9 @@ export class ManagerService {
 
       // 3. Create User
       const user = em.create(User, {
-        firstName: dto.fname,
-        lastName: dto.lname,
-        phone: dto.phone,
+        firstName: fname,
+        lastName: lname,
+        phone,
       });
 
       // 4. Create Manager

@@ -3,16 +3,16 @@ import { IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
 
 export class ManagerBuildingDTO {
     @IsString()
-    @IsNotEmpty()
-    fname!: string;
+    @IsOptional()
+    fname?: string;
 
     @IsString()
-    @IsNotEmpty()
-    lname!: string;
+    @IsOptional()
+    lname?: string;
 
     @IsString()
-    @IsNotEmpty()
-    phone!: string;
+    @IsOptional()
+    phone?: string;
 
     @IsString()
     @IsNotEmpty()
