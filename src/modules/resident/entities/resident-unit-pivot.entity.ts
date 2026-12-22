@@ -20,4 +20,7 @@ export class ResidentUnitPivot extends BaseEntity {
 
   @ManyToOne(() => Resident)
   resident!: Resident;
+
+  @Property({type: 'boolean', default: 'true'})
+  isActive?: boolean;
 }

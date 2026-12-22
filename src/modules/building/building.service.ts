@@ -73,7 +73,7 @@ export class BuildingService {
         unit,
         memberCount: dto.memberCount,
         startedAt: new Date(),
-        finishAt: null
+        finishAt: null,
       });
 
       await em.flush();
@@ -83,16 +83,28 @@ export class BuildingService {
   }
 
   async findUnitsByBuildingId(buildingId: string) {
-    const building = await this.em.findOne(Building, { id: buildingId }, {
-      populate: ['units.pivots.resident']
-    });
-    if (!building) {
-      throw new HttpException("BUILDING NOT FOUND!", HttpStatus.NOT_FOUND);
-    }
+  const building = await this.em.findOne(
+    Building,
+    { id: buildingId },
+    {
+      populate: ['units.pivots.resident'],
+      populateWhere: {
+        units: {
+          pivots: {
+            isActive: true
+          }
+        }
+      },
+    },
+  );
 
-    return {
-      buildingId,
-      units: building.units
-    };
+  if (!building) {
+    throw new HttpException('BUILDING NOT FOUND!', HttpStatus.NOT_FOUND);
   }
+
+  return {
+    buildingId,
+    units: building.units,
+  };
+}
 }
