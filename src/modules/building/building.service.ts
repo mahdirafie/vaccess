@@ -3,7 +3,7 @@ import { PersonListQueryDto } from './dto/users-list-query.dto';
 import { BuildingRepository } from './building.repository';
 import { EntityManager } from '@mikro-orm/postgresql';
 import { CreateUnitDTO } from './dto/create-unit.dto';
-import { User } from '../auth/decorator/user.decorator';
+import { User } from '../user/entities/user.entity';
 import { Resident } from '../resident/entities/resident.entity';
 import { Unit } from './entities/unit.entity';
 import { Building } from './entities/building.entity';
