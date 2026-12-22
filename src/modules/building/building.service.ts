@@ -5,6 +5,9 @@ import { EntityManager } from '@mikro-orm/postgresql';
 import { CreateUnitDTO } from './dto/create-unit.dto';
 import { User } from '../auth/decorator/user.decorator';
 import { Resident } from '../resident/entities/resident.entity';
+import { Unit } from './entities/unit.entity';
+import { Building } from './entities/building.entity';
+import { ResidentUnitPivot } from '../resident/entities/resident-unit-pivot.entity';
 
 @Injectable()
 export class BuildingService {
@@ -25,24 +28,57 @@ export class BuildingService {
     // }
   }
 
-  async createUnit(dto: CreateUnitDTO) {
-    const resident = await this.em.transactional(async (em) => {
-      let user = await em.findOne(User, { phone: dto.phone });
+  async createUnit(dto: CreateUnitDTO, buildingId: string) {
+    return this.em.transactional(async (em) => {
+      const existingUnit = await em.findOne(Unit, { name: dto.unitName, building: { id: buildingId } });
+      if (existingUnit) {
+        throw new HttpException("A UNIT FOR THIS BUILDING ALREADY EXISTS WITH THIS NAME!", HttpStatus.BAD_REQUEST);
+      }
+
+      const building = await em.findOne(Building, { id: buildingId });
+
+      if (!building) {
+        throw new HttpException(
+          'NO BUILDING FOUND WITH THE PROVIDED ID!',
+          HttpStatus.NOT_FOUND,
+        );
+      }
+
+      const user = await em.findOne(User, { phone: dto.phone });
+
       if (!user) {
-        throw new HttpException("COULD NOT FIND THE USER!", HttpStatus.NOT_FOUND);
+        throw new HttpException(
+          'COULD NOT FIND THE USER!',
+          HttpStatus.NOT_FOUND,
+        );
       }
 
       const existing = await em.findOne(Resident, { user });
+      let resident = null;
       if (existing) {
-        throw new HttpException("THE RESIDENT ALREADY EXISTS!", HttpStatus.BAD_REQUEST);
+        resident = existing;
+      } else {
+        resident = em.create(Resident, { user });
       }
-      user = em.create(User, { firstName: dto.floor, lastName: dto.lname, phone: dto.phone });
-      const resident = em.create(Resident, { user });
+
+
+      const unit = em.create(Unit, {
+        floor: dto.floor,
+        name: dto.unitName,
+        building,
+      });
+
+      const pivot = em.create(ResidentUnitPivot, {
+        resident,
+        unit,
+        memberCount: dto.memberCount,
+        startedAt: new Date(),
+        finishAt: null
+      });
+
       await em.flush();
 
-      return resident;
+      return { resident, unit, pivot };
     });
-
-    
   }
 }

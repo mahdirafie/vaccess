@@ -1,10 +1,11 @@
-import { Entity, ManyToOne, OneToMany, Property } from '@mikro-orm/core';
+import { Entity, ManyToOne, OneToMany, OptionalProps, Property } from '@mikro-orm/core';
 import { Unit } from '../../building/entities/unit.entity';
 import { Resident } from './resident.entity';
 import { BaseEntity } from '../../../common/entity/base.entity';
 
 @Entity({ tableName: 'resident_unit_pivot' })
 export class ResidentUnitPivot extends BaseEntity {
+  [OptionalProps]!: 'createdAt';
   @Property({ type: 'int', nullable: false })
   memberCount!: number;
 
