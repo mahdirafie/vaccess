@@ -5,11 +5,13 @@ import {
   ManyToMany,
   Collection,
   OneToMany,
+  ManyToOne,
   Cascade,
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import { Manager } from '../../manager/entities/manager.entity';
 import { Unit } from './unit.entity';
+import { City } from './city.entity';
 
 @Entity({ tableName: 'buildings' })
 export class Building extends BaseEntity {
@@ -34,9 +36,6 @@ export class Building extends BaseEntity {
   })
   units = new Collection<Unit>(this);
 
-  @Property({ type: 'string' })
-  city!: string;
-
-  @Property({ type: 'string' })
-  province!: string;
+  @ManyToOne(() => City, { deleteRule: 'restrict' })
+  city!: City;
 }

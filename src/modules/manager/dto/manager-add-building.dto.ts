@@ -14,11 +14,7 @@ export class ManagerAddBuildingDto {
 
   @IsString()
   @IsNotEmpty()
-  city!: string;
-
-  @IsString()
-  @IsNotEmpty()
-  provice!: string;
+  cityId!: string;
 
   @Type(() => Number)
   @IsNumber()

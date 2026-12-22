@@ -2,6 +2,18 @@
 
 > Newest first. Record documentation, architecture, and implementation changes. Keep entries short: what changed, why, and any contract impact.
 
+## 2026-12-22 — Iran provinces and cities (building module)
+
+**Added**
+
+- `Province` and `City` entities; `Building.city` is now a FK to `City` (province via `city.province`).
+- `GET /api/building/provinces` and `GET /api/building/cities?provinceId=` (public).
+- `seed:iran-locations` (31 provinces, 1481 cities from `sajaddp/list-of-cities-in-Iran` v3.1.2).
+
+**Changed**
+
+- Manager building DTOs use `cityId` instead of `city` / `provice` text fields.
+
 ## 2026-12-22 — `GET /auth/me` response shape
 
 **Changed**

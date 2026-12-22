@@ -33,6 +33,17 @@
 
 `{role}` ∈ `admin | barber | salon-owner | user` (`RolePath`, mapped to uppercase `RoleEnum`).
 
+### 2.2 Building reference data (`BuildingModule`) — working
+
+Public read-only lists for Iran provinces and cities (seeded from official division data).
+
+| Method | Path | Auth | Description |
+| --- | --- | --- | --- |
+| GET | `/api/building/provinces` | public | All provinces: `{ id, officialId, name, slug, telPrefix }[]` |
+| GET | `/api/building/cities?provinceId=` | public | Cities in a province (ULID `provinceId`): `{ id, officialId, name, slug, provinceId }[]` |
+
+Manager building registration (`POST /api/manager/create/manager-building`, `POST /api/manager/buildings`) expects `cityId` (city ULID from the lists above), not free-text city/province strings.
+
 **Request OTP**
 
 ```json

@@ -3,6 +3,7 @@ import {
   HttpException,
   HttpStatus,
   Injectable,
+  NotFoundException,
 } from '@nestjs/common';
 import { EntityManager } from '@mikro-orm/postgresql';
 
@@ -12,6 +13,7 @@ import { ManagerBuildingDTO } from './dto/manager-building.dto';
 import { Manager } from './entities/manager.entity';
 import { User } from '../user/entities/user.entity';
 import { Building } from '../building/entities/building.entity';
+import { City } from '../building/entities/city.entity';
 import { PersonListQueryDto } from './dto/users-list-query.dto';
 
 @Injectable()
@@ -38,10 +40,14 @@ export class ManagerService {
         throw new HttpException('MANAGER NOT FOUND!', HttpStatus.NOT_FOUND);
       }
 
+      const city = await em.findOne(City, { id: dto.cityId });
+      if (!city) {
+        throw new NotFoundException('City not found');
+      }
+
       const building = em.create(Building, {
         name: dto.buildingName,
-        city: dto.city,
-        province: dto.provice,
+        city,
         floorCount: dto.floorCount,
         address: dto.address,
       });
@@ -104,10 +110,14 @@ export class ManagerService {
       });
 
       // 5. Create Building
+      const city = await em.findOne(City, { id: dto.cityId });
+      if (!city) {
+        throw new NotFoundException('City not found');
+      }
+
       const building = em.create(Building, {
         name: dto.buildingName,
-        city: dto.city,
-        province: dto.provice,
+        city,
         floorCount: dto.floorCount,
         address: dto.address,
       });
