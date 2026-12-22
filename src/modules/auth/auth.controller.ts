@@ -105,7 +105,8 @@ export class AuthController {
     return result;
   }
 
-  @UseGuards(JwtAuthGuard)
+  @Roles(RoleEnum.MANAGER, RoleEnum.RESIDENT)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Get('me')
   me(@User() user: AccessTokenPayload) {
     // TODO: get all the buildings the user is manager or resident in.
