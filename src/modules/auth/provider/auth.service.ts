@@ -63,7 +63,7 @@ export class AuthService {
 
     // Do not reveal whether an account exists for this phone number.
     if (!person) {
-      throw new HttpException('No USer found iwth this information!', HttpStatus.BAD_REQUEST);
+      throw new HttpException('No User found with this information!', HttpStatus.BAD_REQUEST);
     }
 
     const now = new Date();
