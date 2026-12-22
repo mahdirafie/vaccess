@@ -108,9 +108,9 @@ export class AuthController {
   @Roles(RoleEnum.MANAGER, RoleEnum.RESIDENT)
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Get('me')
-  me(@User() user: AccessTokenPayload) {
+  async me(@User() user: AccessTokenPayload) {
     // TODO: get all the buildings the user is manager or resident in.
-    this.authService.getMe(user.role,user.sub)
-    return { user };
+    const result=await this.authService.getMe(user.role,user.sub)
+    return { result };
   }
 }
