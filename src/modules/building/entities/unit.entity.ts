@@ -15,11 +15,11 @@ import { Building } from './building.entity';
 export class Unit extends BaseEntity {
     [OptionalProps]!: 'createdAt';
 
-
     @ManyToOne(() => Building, { deleteRule: 'cascade' })
     building!: Building;
 
-    // @ManyToMany(() => Resident, (resident) => resident.units)
+    // @ManyToMany(() => Resident, resident => resident.units, {
+    //     mappedBy: 'units',
+    // })
     // residents = new Collection<Resident>(this);
-    //RESIDENT UNIT ENTITY JUNCTION TABLE. should be defined.
 }

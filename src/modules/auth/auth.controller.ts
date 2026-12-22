@@ -20,6 +20,9 @@ import { JwtAuthGuard } from './guards/auth.guard';
 import { User } from './decorator/user.decorator';
 import { RolePath, ROLE_PATH_TO_ROLE } from './enum/role-path.enum';
 import type { AccessTokenPayload } from './interface/auth.interface';
+import { Roles } from './decorator/roles.decorator';
+import { RoleEnum } from './enum/role.enum';
+import { RolesGuard } from './guards/roles.guard';
 
 @ApiTags('Auth')
 @Controller('auth')

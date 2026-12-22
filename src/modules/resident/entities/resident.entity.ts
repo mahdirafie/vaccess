@@ -5,11 +5,11 @@ import { Unit } from '../../building/entities/unit.entity';
 
 @Entity({ tableName: 'residents' })
 export class Resident extends BaseEntity {
-  [OptionalProps]!: 'createdAt';
+    [OptionalProps]!: 'createdAt';
 
-  @OneToOne(() => User, { deleteRule: 'cascade' })
-  user!: User;
+    @OneToOne(() => User, { deleteRule: 'cascade' })
+    user!: User;
 
-  // @ManyToMany(() => Unit, (unit) => unit.residents)
-  // units = new Collection<Unit>(this);
+    // @ManyToMany(() => Unit, unit => unit.residents)
+    // units = new Collection<Unit>(this);
 }

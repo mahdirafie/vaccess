@@ -267,4 +267,23 @@ export class AuthService {
       ...(otp ? { otp } : {}),
     };
   }
+
+  // async getMe(role: RoleEnum, personId: string) {
+  //   switch(role){
+  //     case RoleEnum.MANAGER: {
+  //       const manager = await this.em.findOne(Manager, {id: personId}, {
+  //         populate: ['buildings']
+  //       });
+  //       if(!manager) {
+  //         throw new HttpException("MANAGER NOT FOUND!", HttpStatus.NOT_FOUND);
+  //       }
+  //     }
+  //     case RoleEnum.RESIDENT: {
+  //       const resident = await this.em.findOne(Resident, {id: personId}, {
+  //         populate: ['']
+  //       })
+  //     }
+  //   }
+
+  // }
 }
