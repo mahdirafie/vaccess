@@ -11,10 +11,12 @@ import { BuildingRepository } from './building.repository';
 import { ProvinceRepository } from './province.repository';
 import { CityRepository } from './city.repository';
 import { AuthCookieService } from '../auth/provider/auth-cookie.service';
+import { UnitController } from './unit.controller';
+import { Unit } from './entities/unit.entity';
 
 @Module({
-  imports: [MikroOrmModule.forFeature([Building, Province, City])],
-  controllers: [BuildingController, BuildingLocationController],
+  imports: [MikroOrmModule.forFeature([Building, Province, City, Unit])],
+  controllers: [BuildingController, BuildingLocationController, UnitController],
   providers: [
     BuildingRepository,
     ProvinceRepository,
