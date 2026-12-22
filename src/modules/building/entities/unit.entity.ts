@@ -20,6 +20,12 @@ export class Unit extends BaseEntity {
   @ManyToOne(() => Building, { deleteRule: 'cascade' })
   building!: Building;
 
-  @OneToMany(() => ResidentUnitPivot, (pivot) => pivot.unit)
-  pivots = new Collection<ResidentUnitPivot>(this);
+    @OneToMany(() => ResidentUnitPivot, pivot => pivot.unit)
+    pivots = new Collection<ResidentUnitPivot>(this);
+
+    @Property({type: 'int'})
+    floor!: number;
+
+    @Property({type: 'string'})
+    name!: string;
 }
