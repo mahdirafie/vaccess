@@ -7,7 +7,7 @@ export class UnitController {
   constructor(private readonly buildingService: BuildingService) { }
 
   // ONE API TO GET UNITS BY BUILDING ID ONLY FOR MANAGER.
-  @Post('create/unit')
+  @Post('create')
   create(@Body() dto: CreateUnitDTO, @Headers('xbuilding_id') buildingId: string) {
     return this.buildingService.createUnit(dto, buildingId);
   }
