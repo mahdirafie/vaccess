@@ -1,11 +1,11 @@
 import {
-    Entity,
-    Property,
-    OptionalProps,
-    ManyToMany,
-    Collection,
-    ManyToOne,
-    OneToMany,
+  Entity,
+  Property,
+  OptionalProps,
+  ManyToMany,
+  Collection,
+  ManyToOne,
+  OneToMany,
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import { Manager } from '../../manager/entities/manager.entity';
@@ -15,11 +15,11 @@ import { ResidentUnitPivot } from '../../resident/entities/resident-unit-pivot.e
 
 @Entity({ tableName: 'units' })
 export class Unit extends BaseEntity {
-    [OptionalProps]!: 'createdAt';
+  [OptionalProps]!: 'createdAt';
 
-    @ManyToOne(() => Building, { deleteRule: 'cascade' })
-    building!: Building;
+  @ManyToOne(() => Building, { deleteRule: 'cascade' })
+  building!: Building;
 
-    @OneToMany(() => ResidentUnitPivot, pivot => pivot.unit)
-    pivots = new Collection<ResidentUnitPivot>(this);
+  @OneToMany(() => ResidentUnitPivot, (pivot) => pivot.unit)
+  pivots = new Collection<ResidentUnitPivot>(this);
 }

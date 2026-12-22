@@ -1,4 +1,10 @@
-import { Collection, Entity, ManyToMany, OneToOne, OptionalProps } from '@mikro-orm/core';
+import {
+  Collection,
+  Entity,
+  ManyToMany,
+  OneToOne,
+  OptionalProps,
+} from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import { Building } from '../../building/entities/building.entity';
 import { User } from '../../user/entities/user.entity';
@@ -11,7 +17,7 @@ export class Manager extends BaseEntity {
   user!: User;
 
   @ManyToMany(() => Building, (building) => building.managers, {
-    owner: true
+    owner: true,
   })
   buildings = new Collection<Building>(this);
 }

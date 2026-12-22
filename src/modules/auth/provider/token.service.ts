@@ -35,16 +35,9 @@ export class TokenService {
     );
   }
 
-  async createTokens({
-    userId,
-    role,
-  }: CreateTokens): Promise<TokenPair> {
-
+  async createTokens({ userId, role }: CreateTokens): Promise<TokenPair> {
     const accessToken = this.createAccessToken({ userId, role });
-    const refreshToken = await this.createAndStoreRefreshToken(
-      userId,
-      role,
-    );
+    const refreshToken = await this.createAndStoreRefreshToken(userId, role);
 
     return { accessToken, refreshToken };
   }
@@ -83,10 +76,9 @@ export class TokenService {
   }
 
   async findRefreshTokenOrFail(refreshToken: string): Promise<RefreshToken> {
-    const record = await this.em.findOne(
-      RefreshToken,
-      { hashedToken: this.hashRefreshToken(refreshToken) },
-    );
+    const record = await this.em.findOne(RefreshToken, {
+      hashedToken: this.hashRefreshToken(refreshToken),
+    });
 
     if (!record) {
       throw new UnauthorizedException('Invalid refresh token');

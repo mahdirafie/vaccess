@@ -40,7 +40,7 @@ import { BuildingModule } from './modules/building/building.module';
     ManagerModule,
     ResidentModule,
     AdminModule,
-    BuildingModule
+    BuildingModule,
   ],
   controllers: [AppController],
   providers: [],

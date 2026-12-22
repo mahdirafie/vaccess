@@ -132,8 +132,10 @@ export class ManagerRepository extends EntityRepository<Manager> {
     });
 
     if (existingUser) {
-      throw new HttpException('A USER WITH THIS PHONE NUMBER ALREADY EXISTS!',
-         HttpStatus.BAD_REQUEST);
+      throw new HttpException(
+        'A USER WITH THIS PHONE NUMBER ALREADY EXISTS!',
+        HttpStatus.BAD_REQUEST,
+      );
     }
 
     const user = em.create(User, {

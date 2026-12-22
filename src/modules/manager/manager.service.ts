@@ -1,4 +1,3 @@
-
 import {
   BadRequestException,
   HttpException,
@@ -20,7 +19,7 @@ export class ManagerService {
   constructor(
     private readonly managerRepository: ManagerRepository,
     private readonly em: EntityManager,
-  ) { }
+  ) {}
 
   findAll(filters: PersonListQueryDto) {
     const { cursor, limit, ...rest } = filters;
@@ -66,7 +65,6 @@ export class ManagerService {
     }
 
     return this.em.transactional(async (em) => {
-
       // 1. Check whether a manager already exists
       const existing = await em.findOne(Manager, {
         user: {
@@ -75,8 +73,10 @@ export class ManagerService {
       });
 
       if (existing) {
-        throw new HttpException("A MANAGER WITH THIS PHONE NUMBER ALREADY EXISTS!",
-          HttpStatus.BAD_REQUEST);
+        throw new HttpException(
+          'A MANAGER WITH THIS PHONE NUMBER ALREADY EXISTS!',
+          HttpStatus.BAD_REQUEST,
+        );
       }
 
       // 2. Check whether the phone belongs to another user
@@ -85,8 +85,10 @@ export class ManagerService {
       });
 
       if (existingUser) {
-        throw new HttpException("A USER WITH THIS PHONE NUMBER ALREADY EXISTS!",
-          HttpStatus.BAD_REQUEST);
+        throw new HttpException(
+          'A USER WITH THIS PHONE NUMBER ALREADY EXISTS!',
+          HttpStatus.BAD_REQUEST,
+        );
       }
 
       // 3. Create User

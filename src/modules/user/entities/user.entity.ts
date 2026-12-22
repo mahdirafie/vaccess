@@ -11,7 +11,7 @@ import { Admin } from '../../admin/entities/admin.entity';
 import { Resident } from '../../resident/entities/resident.entity';
 import { UserRepository } from '../user.repository';
 
-@Entity({ tableName: 'users', repository: () => UserRepository})
+@Entity({ tableName: 'users', repository: () => UserRepository })
 @Unique({ properties: ['phone'] })
 export class User extends BaseEntity {
   [OptionalProps]!: 'createdAt' | 'gender';

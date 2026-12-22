@@ -63,7 +63,10 @@ export class AuthService {
 
     // Do not reveal whether an account exists for this phone number.
     if (!person) {
-      throw new HttpException('No User found with this information!', HttpStatus.BAD_REQUEST);
+      throw new HttpException(
+        'No User found with this information!',
+        HttpStatus.BAD_REQUEST,
+      );
     }
 
     const now = new Date();
@@ -212,31 +215,31 @@ export class AuthService {
 
   private async findPersonByRoleAndPhoneID(
     role: RoleEnum,
-    identifier: { phone: string } | {id: string},
+    identifier: { phone: string } | { id: string },
   ): Promise<AuthUser | null> {
     switch (role) {
       case RoleEnum.ADMIN: {
-        const user = await this.em.findOne(User, identifier as FilterQuery<User>);
-        const admin = await this.em.findOne(Admin, {user});
+        const user = await this.em.findOne(User, identifier);
+        const admin = await this.em.findOne(Admin, { user });
         return admin ? { userId: admin.id, role } : null;
       }
       case RoleEnum.MANAGER: {
-        const user = await this.em.findOne(User, identifier as FilterQuery<User>);
+        const user = await this.em.findOne(User, identifier);
         console.log(user);
-        const manager = await this.em.findOne(Manager, {user});
+        const manager = await this.em.findOne(Manager, { user });
         console.log(manager);
         if (!manager) {
           return null;
         }
-        return { userId: manager.id, role};
+        return { userId: manager.id, role };
       }
       case RoleEnum.RESIDENT: {
-        const user = await this.em.findOne(User, identifier as FilterQuery<User>);
-        const resident = await this.em.findOne(Resident, {user});
+        const user = await this.em.findOne(User, identifier);
+        const resident = await this.em.findOne(Resident, { user });
         if (!resident) {
           return null;
         }
-        return { userId: resident.id, role};
+        return { userId: resident.id, role };
       }
       default:
         return null;
@@ -269,22 +272,30 @@ export class AuthService {
   }
 
   async getMe(role: RoleEnum, personId: string) {
-    switch(role){
+    switch (role) {
       case RoleEnum.MANAGER: {
-        const manager = await this.em.findOne(Manager, {id: personId}, {
-          populate: ['buildings']
-        });
-        if(!manager) {
-          throw new HttpException("MANAGER NOT FOUND!", HttpStatus.NOT_FOUND);
+        const manager = await this.em.findOne(
+          Manager,
+          { id: personId },
+          {
+            populate: ['buildings'],
+          },
+        );
+        if (!manager) {
+          throw new HttpException('MANAGER NOT FOUND!', HttpStatus.NOT_FOUND);
         }
         return {manager, role};
       }
       case RoleEnum.RESIDENT: {
-        const resident = await this.em.findOne(Resident, {id: personId}, {
-          populate: ['pivots.unit.building']
-        })
-        if(!resident) {
-          throw new HttpException("RESIDENT NOT FOUND!", HttpStatus.NOT_FOUND);
+        const resident = await this.em.findOne(
+          Resident,
+          { id: personId },
+          {
+            populate: ['pivots.unit.building'],
+          },
+        );
+        if (!resident) {
+          throw new HttpException('RESIDENT NOT FOUND!', HttpStatus.NOT_FOUND);
         }
         return {resident, role};
       }

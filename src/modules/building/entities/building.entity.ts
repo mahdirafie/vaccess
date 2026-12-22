@@ -21,7 +21,7 @@ export class Building extends BaseEntity {
   @Property({ type: 'int' })
   floorCount!: number;
 
-  @Property({type: 'string', nullable: true})
+  @Property({ type: 'string', nullable: true })
   address?: string;
 
   @ManyToMany(() => Manager, (manager) => manager.buildings, {
@@ -29,12 +29,14 @@ export class Building extends BaseEntity {
   })
   managers = new Collection<Manager>(this);
 
-  @OneToMany(() => Unit, (unit) => unit.building, { cascade: [Cascade.PERSIST, Cascade.REMOVE] })
+  @OneToMany(() => Unit, (unit) => unit.building, {
+    cascade: [Cascade.PERSIST, Cascade.REMOVE],
+  })
   units = new Collection<Unit>(this);
 
-  @Property({type: 'string'})
+  @Property({ type: 'string' })
   city!: string;
 
-  @Property({type: 'string'})
+  @Property({ type: 'string' })
   province!: string;
 }
