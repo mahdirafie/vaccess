@@ -110,7 +110,7 @@ export class AuthController {
   @Get('me')
   async me(@User() user: AccessTokenPayload) {
     // TODO: get all the buildings the user is manager or resident in.
-    const result=await this.authService.getMe(user.role,user.sub)
+    const result = await this.authService.getMe(user.role,user.sub)
     return { result };
   }
 }
