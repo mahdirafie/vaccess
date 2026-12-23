@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Header, Headers, Post, Query, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Header, Headers, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
 import { BuildingService } from '../providers/building.service';
 import { CreateUnitDTO } from '../dto/create-unit.dto';
 import { Roles } from '../../auth/decorator/roles.decorator';
@@ -6,15 +6,16 @@ import { RoleEnum } from '../../auth/enum/role.enum';
 import { RolesGuard } from '../../auth/guards/roles.guard';
 import type { AccessTokenPayload } from '../../auth/interface/auth.interface';
 import { User } from '../../auth/decorator/user.decorator';
+import { UnitService } from '../providers/unit.service';
+import { UpdateUnitDTO } from '../dto/update-unit.dto';
 
 @Controller('unit')
 export class UnitController {
-  constructor(private readonly buildingService: BuildingService) { }
+  constructor(private readonly unitService: UnitService) { }
 
-  // ONE API TO GET UNITS BY BUILDING ID ONLY FOR MANAGER.
   @Post('create')
   create(@Body() dto: CreateUnitDTO, @Headers('xbuilding_id') buildingId: string) {
-    return this.buildingService.createUnit(dto, buildingId);
+    return this.unitService.createUnit(dto, buildingId);
   }
 
   @Roles(RoleEnum.MANAGER)
@@ -23,11 +24,16 @@ export class UnitController {
   findUnitsByBuildingId(@Headers('xbuilding_id') buildingId: string,
     @User() user: AccessTokenPayload
   ) {
-    return this.buildingService.findUnitsByBuildingId(buildingId, user.sub);
+    return this.unitService.findUnitsByBuildingId(buildingId, user.sub);
   }
 
+  @Delete()
+  deleteUnit(@Param('unit_id') unitId: string) {
+    return this.unitService.deleteUnit(unitId); 
+  }
 
-  // ONE API TO DELETE A UNIT ONLY BY MANAGER.
-
-  // ONE API TO UPDATE A UNIT ONLY BY MANAGER.
+  @Patch()
+  updateUnit(@Param('unit_id') unitId: string, dto: UpdateUnitDTO) {
+    return this.unitService.updateUnit(unitId, dto);
+  }
 }

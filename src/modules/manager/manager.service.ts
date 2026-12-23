@@ -53,7 +53,6 @@ export class ManagerService {
       });
 
       manager.buildings.add(building);
-      await em.flush();
 
       return { building, manager };
     });
@@ -124,9 +123,6 @@ export class ManagerService {
 
       // 6. Associate Manager with Building
       manager.buildings.add(building);
-
-      // 7. Persist everything
-      await em.flush();
 
       return manager;
     });
