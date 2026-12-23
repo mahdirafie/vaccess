@@ -6,9 +6,6 @@ import {
   OneToOne,
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
-import { Manager } from '../../manager/entities/manager.entity';
-import { Admin } from '../../admin/entities/admin.entity';
-import { Resident } from '../../resident/entities/resident.entity';
 import { UserRepository } from '../user.repository';
 
 @Entity({ tableName: 'users', repository: () => UserRepository })
@@ -22,7 +19,7 @@ export class User extends BaseEntity {
   @Property({ nullable: true })
   lastName!: string | null;
 
-  @Property({ length: 11, type: 'string', unique: true })
+  @Property({ length: 11, type: 'string'})
   phone!: string;
 
   // @OneToOne(() => Manager, { deleteRule: 'cascade' })
