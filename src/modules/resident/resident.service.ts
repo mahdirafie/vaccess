@@ -74,12 +74,8 @@ export class ResidentService {
     });
   }
 
-  async findOneOrReturnNull(residentPhone: string) {
-    const user = await this.em.findOne(User, { phone: residentPhone });
-    if (!user) {
-      return null;
-    }
-    const resident = await this.em.findOne(Resident, { user });
+  async findOneOrReturnNull(residentId: string) {
+    const resident = await this.em.findOne(Resident, { id: residentId });
     if (!resident) {
       return null;
     }
