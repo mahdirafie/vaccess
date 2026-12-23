@@ -6,7 +6,6 @@ import { AddResidencyDTO } from './dto/add-residency.dto';
 import { Unit } from '../building/entities/unit.entity';
 import { Resident } from './entities/resident.entity';
 import { User } from '../user/entities/user.entity';
-import { string } from 'joi';
 import { ResidentUnitPivot } from './entities/resident-unit-pivot.entity';
 import { UpdateResidentDTO } from './dto/update-resident.dto';
 
@@ -101,11 +100,20 @@ export class ResidentService {
       }
     }
 
-    this.em.assign(resident.user, {
-      firstName: dto.fname,
-      lastName: dto.lname,
-      phone: dto.phone
-    });
+    const userPatch: Partial<Pick<User, 'firstName' | 'lastName' | 'phone'>> =
+      {};
+    if (dto.fname !== undefined) {
+      userPatch.firstName = dto.fname;
+    }
+    if (dto.lname !== undefined) {
+      userPatch.lastName = dto.lname;
+    }
+    if (dto.phone !== undefined) {
+      userPatch.phone = dto.phone;
+    }
+    if (Object.keys(userPatch).length > 0) {
+      this.em.assign(resident.user, userPatch);
+    }
 
     await this.em.flush();
   }
