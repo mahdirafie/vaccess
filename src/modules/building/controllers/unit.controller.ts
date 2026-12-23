@@ -33,10 +33,8 @@ export class UnitController {
     return this.unitService.deleteUnit(unitId);
   }
 
-  @Patch(
-    ':id'
-  )
-  updateUnit(@Param('id') unitId: string, dto: UpdateUnitDTO) {
+  @Patch(':id')
+  updateUnit(@Param('id') unitId: string,@Body() dto: UpdateUnitDTO) {
     return this.unitService.updateUnit(unitId, dto);
   }
 }
