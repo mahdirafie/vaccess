@@ -5,8 +5,7 @@ import { Roles } from '../../auth/decorator/roles.decorator';
 import { RoleEnum } from '../../auth/enum/role.enum';
 import { JwtAuthGuard } from '../../auth/guards/auth.guard';
 import { RolesGuard } from '../../auth/guards/roles.guard';
-import { UserDecorator } from '../../auth/decorator/user.decorator';
-import { User } from '../../user/entities/user.entity';
+import { User } from '../../auth/decorator/user.decorator';
 import type { AccessTokenPayload } from '../../auth/interface/auth.interface';
 
 @UseGuards(JwtAuthGuard)
@@ -23,7 +22,7 @@ export class BuildingController {
   @UseGuards(RolesGuard)
   @Get('units')
   findUnitsByBuildingId(@Headers('xbuilding_id') buildingId: string,
-                        @UserDecorator() user: AccessTokenPayload
+                        @User() user: AccessTokenPayload
 ) {
     return this.buildingService.findUnitsByBuildingId(buildingId, user.sub);
   }
