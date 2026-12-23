@@ -1,32 +1,17 @@
 import { Controller, Get, Headers, Query, UseGuards } from '@nestjs/common';
 import { BuildingService } from '../providers/building.service';
 import { PersonListQueryDto } from '../dto/users-list-query.dto';
-import { Roles } from '../../auth/decorator/roles.decorator';
-import { RoleEnum } from '../../auth/enum/role.enum';
 import { JwtAuthGuard } from '../../auth/guards/auth.guard';
-import { RolesGuard } from '../../auth/guards/roles.guard';
-import { User } from '../../auth/decorator/user.decorator';
-import type { AccessTokenPayload } from '../../auth/interface/auth.interface';
 
 @UseGuards(JwtAuthGuard)
 @Controller('building')
 export class BuildingController {
-  constructor(private readonly buildingService: BuildingService) {}
+  constructor(private readonly buildingService: BuildingService) { }
 
   @Get()
   findAll(@Query() filters: PersonListQueryDto) {
     return this.buildingService.findAll(filters);
   }
-
-  @Roles(RoleEnum.MANAGER)
-  @UseGuards(RolesGuard)
-  @Get('units')
-  findUnitsByBuildingId(@Headers('xbuilding_id') buildingId: string,
-                        @User() user: AccessTokenPayload
-) {
-    return this.buildingService.findUnitsByBuildingId(buildingId, user.sub);
-  }
-
   // ONE API TO REGISTER A BUILDING
 
   // ONE API TO REGISTER BUILDING AN MANAGER
