@@ -110,7 +110,7 @@ export class ResidentService {
     await this.em.flush();
   }
 
-  async deactiveResident(residentId: string) {
+  async deactiveResidency(residentId: string) {
     const resident = await this.em.findOne(Resident, {
       id: residentId
     });

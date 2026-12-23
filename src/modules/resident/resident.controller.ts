@@ -31,4 +31,11 @@ export class ResidentController {
   updateResident(@Body() dto: UpdateResidentDTO, @Param('id') residentId: string) {
     return this.residentService.updateResident(dto, residentId);
   }
+
+  @Roles(RoleEnum.MANAGER)
+  @UseGuards(RolesGuard)
+  @Patch(':id')
+  deactivateResidency(@Param('id') residentId: string) {
+    return this.residentService.deactiveResidency(residentId);
+  }
 }
