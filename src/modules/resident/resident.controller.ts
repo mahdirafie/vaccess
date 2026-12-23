@@ -34,7 +34,7 @@ export class ResidentController {
 
   @Roles(RoleEnum.MANAGER)
   @UseGuards(RolesGuard)
-  @Patch(':id')
+  @Patch('deactivate/:id')
   deactivateResidency(@Param('id') residentId: string) {
     return this.residentService.deactiveResidency(residentId);
   }
