@@ -75,7 +75,9 @@ export class ResidentService {
   }
 
   async findOneOrReturnNull(residentId: string) {
-    const resident = await this.em.findOne(Resident, { id: residentId });
+    const resident = await this.em.findOne(Resident, { id: residentId }, {
+      populate: ['user']
+    });
     if (!resident) {
       return null;
     }
@@ -90,21 +92,19 @@ export class ResidentService {
     }
 
     if (dto.phone) {
-      const existingUser = await this.em.findOne(Resident, {
+      const existingResident = await this.em.findOne(Resident, {
         user: { phone: dto.phone },
         id: { $ne: residentId }
       });
-      if (existingUser) {
+      if (existingResident) {
         throw new HttpException("A USER WITH THIS PHONE NUMBER ALREADY EXISTS!", HttpStatus.BAD_REQUEST)
       }
     }
 
-    this.em.assign(resident, {
-      user: {
-        firstName: dto.fname,
-        lastName: dto.lname,
-        phone: dto.phone
-      }
+    this.em.assign(resident.user, {
+      firstName: dto.fname,
+      lastName: dto.lname,
+      phone: dto.phone
     });
 
     await this.em.flush();
