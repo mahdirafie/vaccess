@@ -8,6 +8,7 @@ import { Resident } from '../../resident/entities/resident.entity';
 import { Unit } from '../entities/unit.entity';
 import { Building } from '../entities/building.entity';
 import { ResidentUnitPivot } from '../../resident/entities/resident-unit-pivot.entity';
+import { RoleEnum } from '../../auth/enum/role.enum';
 
 @Injectable()
 export class BuildingService {
@@ -51,8 +52,8 @@ export class BuildingService {
       }
 
       let resident = await em.findOne(Resident, { user });
-      if(!resident) {
-        resident = this.em.create(Resident, {user});
+      if (!resident) {
+        resident = this.em.create(Resident, { user });
       }
 
 
@@ -76,25 +77,34 @@ export class BuildingService {
     });
   }
 
-  async findUnitsByBuildingId(buildingId: string) {
-    const building = await this.em.findOne(
-      Building,
-      { id: buildingId },
+  async findUnitsByBuildingId(buildingId: string, managerId: string) {
+
+    const building = await this.em.findOne(Building, {
+      id: buildingId,
+      managers: {
+        id: managerId
+      }
+    });
+
+    if (!building) {
+      throw new HttpException('BUILDING NOT FOUND!', HttpStatus.NOT_FOUND);
+    }
+
+    const units = await this.em.find(
+      Unit,
       {
-        populate: ['units.pivots.resident'],
+        building
+      },
+      {
+        populate: ['pivots.resident'],
         populateWhere: {
-          units: {
-            pivots: {
-              isActive: true
-            }
+          pivots: {
+            isActive: true
           }
         },
       },
     );
 
-    if (!building) {
-      throw new HttpException('BUILDING NOT FOUND!', HttpStatus.NOT_FOUND);
-    }
 
     return {
       buildingId,
