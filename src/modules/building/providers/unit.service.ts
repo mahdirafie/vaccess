@@ -82,7 +82,7 @@ export class UnitService {
         building
       },
       {
-        populate: ['pivots.resident'],
+        populate: ['pivots.resident.user'],
         populateWhere: {
           pivots: {
             isActive: true
