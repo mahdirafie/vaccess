@@ -28,13 +28,15 @@ export class UnitController {
     return this.unitService.findUnitsByBuildingId(buildingId, user.sub);
   }
 
-  @Delete()
-  deleteUnit(@Param('unit_id') unitId: string) {
-    return this.unitService.deleteUnit(unitId); 
+  @Delete(':id')
+  deleteUnit(@Param('id') unitId: string) {
+    return this.unitService.deleteUnit(unitId);
   }
 
-  @Patch()
-  updateUnit(@Param('unit_id') unitId: string, dto: UpdateUnitDTO) {
+  @Patch(
+    ':id'
+  )
+  updateUnit(@Param('id') unitId: string, dto: UpdateUnitDTO) {
     return this.unitService.updateUnit(unitId, dto);
   }
 }
