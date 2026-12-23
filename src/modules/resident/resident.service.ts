@@ -130,8 +130,7 @@ export class ResidentService {
     }
 
     // deactivate the resident unit:
-
-    this.em.assign(residentUnit, {isActive: false});
+    residentUnit.isActive = false;
 
     await this.em.flush();
 
