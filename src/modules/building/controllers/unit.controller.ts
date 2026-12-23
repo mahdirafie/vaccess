@@ -10,6 +10,8 @@ import { User } from '../../auth/decorator/user.decorator';
 import { UnitService } from '../providers/unit.service';
 import { UpdateUnitDTO } from '../dto/update-unit.dto';
 
+@Roles(RoleEnum.MANAGER)
+@UseGuards(JwtAuthGuard,RolesGuard)
 @Controller('unit')
 export class UnitController {
   constructor(private readonly unitService: UnitService) { }
@@ -19,8 +21,6 @@ export class UnitController {
     return this.unitService.createUnit(dto, buildingId);
   }
 
-  @Roles(RoleEnum.MANAGER)
-  @UseGuards(JwtAuthGuard, RolesGuard)
   @Get()
   findUnitsByBuildingId(@Headers('xbuilding_id') buildingId: string,
     @User() user: AccessTokenPayload

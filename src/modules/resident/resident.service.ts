@@ -8,6 +8,7 @@ import { Resident } from './entities/resident.entity';
 import { User } from '../user/entities/user.entity';
 import { string } from 'joi';
 import { ResidentUnitPivot } from './entities/resident-unit-pivot.entity';
+import { UpdateResidentDTO } from './dto/update-resident.dto';
 
 @Injectable()
 export class ResidentService {
@@ -83,5 +84,33 @@ export class ResidentService {
       return null;
     }
     return resident;
+  }
+
+  async updateResident(dto: UpdateResidentDTO, residentId: string) {
+    const resident = await this.findOneOrReturnNull(residentId);
+
+    if (!resident) {
+      throw new HttpException("RESIDENT NOT FOUND!", HttpStatus.NOT_FOUND);
+    }
+
+    if (dto.phone) {
+      const existingUser = await this.em.findOne(Resident, {
+        user: { phone: dto.phone },
+        id: { $ne: residentId }
+      });
+      if (existingUser) {
+        throw new HttpException("A USER WITH THIS PHONE NUMBER ALREADY EXISTS!", HttpStatus.BAD_REQUEST)
+      }
+    }
+
+    this.em.assign(resident, {
+      user: {
+        firstName: dto.fname,
+        lastName: dto.lname,
+        phone: dto.phone
+      }
+    });
+
+    await this.em.flush();
   }
 }

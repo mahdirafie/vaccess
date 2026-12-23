@@ -18,7 +18,7 @@ export class UserService {
   async findOneByPhoneOrFail(phone: string) {
     const user = await this.userRepository.findOne({ phone });
     if (!user) {
-      throw new BadRequestException('USer not found!');
+      throw new BadRequestException('User not found!');
     }
   }
 }
