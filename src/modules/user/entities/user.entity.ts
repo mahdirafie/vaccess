@@ -22,7 +22,7 @@ export class User extends BaseEntity {
   @Property({ nullable: true })
   lastName!: string | null;
 
-  @Property({ length: 11, type: 'string' })
+  @Property({ length: 11, type: 'string', unique: true })
   phone!: string;
 
   // @OneToOne(() => Manager, { deleteRule: 'cascade' })

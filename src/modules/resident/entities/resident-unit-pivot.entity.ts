@@ -5,11 +5,12 @@ import { BaseEntity } from '../../../common/entity/base.entity';
 
 @Entity({ tableName: 'resident_unit_pivot' })
 export class ResidentUnitPivot extends BaseEntity {
-  [OptionalProps]!: 'createdAt';
+  [OptionalProps]!: 'createdAt' | 'startedAt';
+
   @Property({ type: 'int', nullable: false })
   memberCount!: number;
 
-  @Property({ type: 'timestamptz' })
+  @Property({ type: 'timestamptz', default: 'now()'})
   startedAt!: Date;
 
   @Property({ type: 'timestamptz', nullable: true })

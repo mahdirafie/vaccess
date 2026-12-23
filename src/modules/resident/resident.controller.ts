@@ -1,6 +1,7 @@
-import { Controller, Get, Query } from '@nestjs/common';
+import { Body, Controller, Get, Post, Query } from '@nestjs/common';
 import { ResidentService } from './resident.service';
 import { PersonListQueryDto } from './dto/users-list-query.dto';
+import { AddResidencyDTO } from './dto/add-residency.dto';
 
 @Controller('resident')
 export class ResidentController {
@@ -11,5 +12,8 @@ export class ResidentController {
     return this.residentService.findAll(filters);
   }
 
-  // UPDATE RESIDENT INFORMATION BY RESIDENT AND MANAGER AND ADMIN
+  @Post()
+  addResidency(@Body() dto: AddResidencyDTO) {
+    return this.residentService.addResidencyForAUnit(dto);
+  }
 }

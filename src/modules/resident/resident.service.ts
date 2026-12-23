@@ -1,24 +1,87 @@
-import { BadRequestException, Injectable } from '@nestjs/common';
+import { BadRequestException, HttpException, HttpStatus, Injectable } from '@nestjs/common';
 import { PersonListQueryDto } from './dto/users-list-query.dto';
 import { ResidentRepository } from './resident.repository';
 import { EntityManager } from '@mikro-orm/postgresql';
+import { AddResidencyDTO } from './dto/add-residency.dto';
+import { Unit } from '../building/entities/unit.entity';
+import { Resident } from './entities/resident.entity';
+import { User } from '../user/entities/user.entity';
+import { string } from 'joi';
+import { ResidentUnitPivot } from './entities/resident-unit-pivot.entity';
 
 @Injectable()
 export class ResidentService {
   constructor(
     private readonly residentRepository: ResidentRepository,
     private readonly em: EntityManager,
-  ) {}
+  ) { }
 
   findAll(filters: PersonListQueryDto) {
     const { cursor, limit, ...rest } = filters;
     return this.residentRepository.findAllPaginated(rest, cursor, limit);
   }
 
-  async findOneByPhoneOrFail(phone: string) {
-    // const user = await this.residentRepository.findOne({ phone });
-    // if (!user) {
-    //   throw new BadRequestException('USer not found!');
-    // }
+  async addResidencyForAUnit(dto: AddResidencyDTO) {
+    return await this.em.transactional(async (em) => {
+      const unit = await em.findOne(Unit, {
+        id: dto.unitId,
+      });
+
+      if (!unit) {
+        throw new HttpException(
+          'COULD NOT FIND THE UNIT WITH THE SPECIFIED ID.',
+          HttpStatus.NOT_FOUND,
+        );
+      }
+
+      let resident = await this.findOneOrReturnNull(dto.phone);
+      if (!resident) {
+        const user = em.create(User, { firstName: dto.fname, lastName: dto.lname, phone: dto.phone });
+        em.persist(user);
+        resident = em.create(Resident, { user });
+        em.persist(resident);
+      }
+
+      const existingResidency = await em.findOne(ResidentUnitPivot, {
+        unit,
+        resident,
+        isActive: true,
+      });
+
+      if (existingResidency) {
+        throw new HttpException(
+          'RESIDENT ALREADY BELONGS TO THIS UNIT.',
+          HttpStatus.CONFLICT,
+        );
+      }
+
+      await em.nativeUpdate(ResidentUnitPivot, {
+        unit: {
+          id: unit.id
+        },
+      }, { isActive: false });
+
+      const residency = em.create(ResidentUnitPivot, {
+        unit,
+        resident,
+        isActive: true,
+        memberCount: dto.memberCount
+      });
+
+
+      return residency;
+    });
+  }
+
+  async findOneOrReturnNull(residentPhone: string) {
+    const user = await this.em.findOne(User, { phone: residentPhone });
+    if (!user) {
+      return null;
+    }
+    const resident = await this.em.findOne(Resident, { user });
+    if (!resident) {
+      return null;
+    }
+    return resident;
   }
 }
