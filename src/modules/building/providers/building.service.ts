@@ -44,21 +44,15 @@ export class BuildingService {
         );
       }
 
-      const user = await em.findOne(User, { phone: dto.phone });
+      let user = await em.findOne(User, { phone: dto.phone });
 
       if (!user) {
-        throw new HttpException(
-          'COULD NOT FIND THE USER!',
-          HttpStatus.NOT_FOUND,
-        );
+        user = this.em.create(User, { firstName: dto.fname, lastName: dto.lname, phone: dto.phone });
       }
 
-      const existing = await em.findOne(Resident, { user });
-      let resident = null;
-      if (existing) {
-        resident = existing;
-      } else {
-        resident = em.create(Resident, { user });
+      let resident = await em.findOne(Resident, { user });
+      if(!resident) {
+        resident = this.em.create(Resident, {user});
       }
 
 
@@ -83,28 +77,28 @@ export class BuildingService {
   }
 
   async findUnitsByBuildingId(buildingId: string) {
-  const building = await this.em.findOne(
-    Building,
-    { id: buildingId },
-    {
-      populate: ['units.pivots.resident'],
-      populateWhere: {
-        units: {
-          pivots: {
-            isActive: true
+    const building = await this.em.findOne(
+      Building,
+      { id: buildingId },
+      {
+        populate: ['units.pivots.resident'],
+        populateWhere: {
+          units: {
+            pivots: {
+              isActive: true
+            }
           }
-        }
+        },
       },
-    },
-  );
+    );
 
-  if (!building) {
-    throw new HttpException('BUILDING NOT FOUND!', HttpStatus.NOT_FOUND);
+    if (!building) {
+      throw new HttpException('BUILDING NOT FOUND!', HttpStatus.NOT_FOUND);
+    }
+
+    return {
+      buildingId,
+      units: building.units,
+    };
   }
-
-  return {
-    buildingId,
-    units: building.units,
-  };
-}
 }
