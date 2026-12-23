@@ -3,6 +3,7 @@ import { BuildingService } from '../providers/building.service';
 import { CreateUnitDTO } from '../dto/create-unit.dto';
 import { Roles } from '../../auth/decorator/roles.decorator';
 import { RoleEnum } from '../../auth/enum/role.enum';
+import { JwtAuthGuard } from '../../auth/guards/auth.guard';
 import { RolesGuard } from '../../auth/guards/roles.guard';
 import type { AccessTokenPayload } from '../../auth/interface/auth.interface';
 import { User } from '../../auth/decorator/user.decorator';
@@ -19,7 +20,7 @@ export class UnitController {
   }
 
   @Roles(RoleEnum.MANAGER)
-  @UseGuards(RolesGuard)
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Get()
   findUnitsByBuildingId(@Headers('xbuilding_id') buildingId: string,
     @User() user: AccessTokenPayload
