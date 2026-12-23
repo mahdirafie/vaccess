@@ -108,7 +108,7 @@ export class BuildingService {
 
     return {
       buildingId,
-      units: building.units,
+      units,
     };
   }
 }
