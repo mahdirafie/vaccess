@@ -1,7 +1,6 @@
 import { EntityManager, EntityRepository } from '@mikro-orm/postgresql';
 import { Injectable } from '@nestjs/common';
-import { Province } from './entities/province.entity';
-
+import { Province } from '../entities/province.entity';
 @Injectable()
 export class ProvinceRepository extends EntityRepository<Province> {
   constructor(entityManager: EntityManager) {

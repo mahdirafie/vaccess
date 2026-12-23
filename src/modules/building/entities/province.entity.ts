@@ -8,7 +8,7 @@ import {
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import type { City } from './city.entity';
-import { ProvinceRepository } from '../province.repository';
+import { ProvinceRepository } from '../repositories/province.repository';
 
 @Entity({ tableName: 'provinces', repository: () => ProvinceRepository })
 export class Province extends BaseEntity {

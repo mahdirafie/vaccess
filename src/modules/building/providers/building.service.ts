@@ -1,13 +1,13 @@
 import { BadRequestException, HttpException, HttpStatus, Injectable } from '@nestjs/common';
-import { PersonListQueryDto } from './dto/users-list-query.dto';
-import { BuildingRepository } from './building.repository';
+import { PersonListQueryDto } from '../dto/users-list-query.dto';
+import { BuildingRepository } from '../repositories/building.repository';
 import { EntityManager } from '@mikro-orm/postgresql';
-import { CreateUnitDTO } from './dto/create-unit.dto';
-import { User } from '../user/entities/user.entity';
-import { Resident } from '../resident/entities/resident.entity';
-import { Unit } from './entities/unit.entity';
-import { Building } from './entities/building.entity';
-import { ResidentUnitPivot } from '../resident/entities/resident-unit-pivot.entity';
+import { CreateUnitDTO } from '../dto/create-unit.dto';
+import { User } from '../../user/entities/user.entity';
+import { Resident } from '../../resident/entities/resident.entity';
+import { Unit } from '../entities/unit.entity';
+import { Building } from '../entities/building.entity';
+import { ResidentUnitPivot } from '../../resident/entities/resident-unit-pivot.entity';
 
 @Injectable()
 export class BuildingService {

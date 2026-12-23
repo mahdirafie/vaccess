@@ -8,7 +8,7 @@ import {
 } from '@mikro-orm/core';
 import { BaseEntity } from '../../../common/entity/base.entity';
 import { Province } from './province.entity';
-import { CityRepository } from '../city.repository';
+import { CityRepository } from '../repositories/city.repository';
 
 @Entity({ tableName: 'cities', repository: () => CityRepository })
 @Index({ properties: ['province', 'name'] })

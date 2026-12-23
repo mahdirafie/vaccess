@@ -1,7 +1,7 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { ApiOperation, ApiTags } from '@nestjs/swagger';
-import { BuildingLocationService } from './building-location.service';
-import { CitiesListQueryDto } from './dto/cities-list-query.dto';
+import { BuildingLocationService } from '../providers/building-location.service';
+import { CitiesListQueryDto } from '../dto/cities-list-query.dto';
 
 @ApiTags('building')
 @Controller('building')

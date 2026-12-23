@@ -3,15 +3,15 @@ import { MikroOrmModule } from '@mikro-orm/nestjs';
 import { Building } from './entities/building.entity';
 import { Province } from './entities/province.entity';
 import { City } from './entities/city.entity';
-import { BuildingService } from './building.service';
-import { BuildingController } from './building.controller';
-import { BuildingLocationController } from './building-location.controller';
-import { BuildingLocationService } from './building-location.service';
-import { BuildingRepository } from './building.repository';
-import { ProvinceRepository } from './province.repository';
-import { CityRepository } from './city.repository';
+import { BuildingService } from './providers/building.service';
+import { BuildingController } from './controllers/building.controller';
+import { BuildingLocationController } from './controllers/building-location.controller';
+import { BuildingLocationService } from './providers/building-location.service';
+import { BuildingRepository } from './repositories/building.repository';
+import { ProvinceRepository } from './repositories/province.repository';
+import { CityRepository } from './repositories/city.repository';
 import { AuthCookieService } from '../auth/provider/auth-cookie.service';
-import { UnitController } from './unit.controller';
+import { UnitController } from './controllers/unit.controller';
 import { Unit } from './entities/unit.entity';
 
 @Module({

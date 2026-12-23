@@ -1,6 +1,6 @@
 import { Body, Controller, Header, Headers, Post, Query } from '@nestjs/common';
-import { BuildingService } from './building.service';
-import { CreateUnitDTO } from './dto/create-unit.dto';
+import { BuildingService } from '../providers/building.service';
+import { CreateUnitDTO } from '../dto/create-unit.dto';
 
 @Controller('unit')
 export class UnitController {

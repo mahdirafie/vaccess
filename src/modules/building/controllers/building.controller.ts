@@ -1,6 +1,6 @@
 import { Controller, Get, Headers, Query } from '@nestjs/common';
-import { BuildingService } from './building.service';
-import { PersonListQueryDto } from './dto/users-list-query.dto';
+import { BuildingService } from '../providers/building.service';
+import { PersonListQueryDto } from '../dto/users-list-query.dto';
 
 @Controller('user')
 export class BuildingController {

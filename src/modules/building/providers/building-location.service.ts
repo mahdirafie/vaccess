@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { ProvinceRepository } from './province.repository';
-import { CityRepository } from './city.repository';
+import { ProvinceRepository } from '../repositories/province.repository';
+import { CityRepository } from '../repositories/city.repository';
 
 @Injectable()
 export class BuildingLocationService {
