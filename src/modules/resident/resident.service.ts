@@ -109,4 +109,32 @@ export class ResidentService {
 
     await this.em.flush();
   }
+
+  async deactiveResident(residentId: string) {
+    const resident = await this.em.findOne(Resident, {
+      id: residentId
+    });
+
+    if(!resident) {
+      throw new HttpException("NO RESIDENT FOUND WITH THE SPECIFIED ID!", HttpStatus.NOT_FOUND);
+    }
+
+    const residentUnit = await this.em.findOne(ResidentUnitPivot, {
+      resident: {id: residentId}, isActive: true
+    }, {
+      orderBy: {createdAt: 'DESC'}
+    });
+
+    if(!residentUnit) {
+      throw new HttpException("NO ACTIVE RESIDENCY FOUND TO DEACTIVATE", HttpStatus.NOT_FOUND);
+    }
+
+    // deactivate the resident unit:
+
+    this.em.assign(residentUnit, {isActive: false});
+
+    await this.em.flush();
+
+    return {message: "decativated successfully!"};
+  }
 }
