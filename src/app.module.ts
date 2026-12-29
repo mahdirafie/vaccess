@@ -15,6 +15,7 @@ import { ManagerModule } from './modules/manager/manager.module';
 import { ResidentModule } from './modules/resident/resident.module';
 import { AdminModule } from './modules/admin/admin.module';
 import { BuildingModule } from './modules/building/building.module';
+import { AccessControlModule } from './modules/access_control/access_control.module';
 
 @Module({
   imports: [
@@ -41,6 +42,7 @@ import { BuildingModule } from './modules/building/building.module';
     ResidentModule,
     AdminModule,
     BuildingModule,
+    AccessControlModule,
   ],
   controllers: [AppController],
   providers: [],
