@@ -37,9 +37,9 @@ export class AccessControlController {
   @Patch(':id')
   update(@Param('id') id: string, @Body() updateAccessControlDto: UpdateAccessControlDto,
          @Headers(HEADER_BUILDING_ID) buildingId: string,
-         @User() userId: string
+         @User() user: AccessTokenPayload
 ) {
-    return this.accessControlService.update(id, updateAccessControlDto, userId);
+    return this.accessControlService.update(id, updateAccessControlDto, user.sub);
   }
 
   @Delete(':id')
