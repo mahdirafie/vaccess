@@ -42,7 +42,7 @@ export class AccessControlService {
     return `This action returns a #${id} accessControl`;
   }
 
-  async update(id: string, updateAccessControlDto: UpdateAccessControlDto, buildingId: string, userId: string) {
+  async update(id: string, updateAccessControlDto: UpdateAccessControlDto, userId: string) {
     const accessControl = await this.checkOwnerShip(id, userId);
 
     this.em.assign(accessControl, updateAccessControlDto);

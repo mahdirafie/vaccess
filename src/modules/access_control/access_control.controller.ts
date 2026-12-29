@@ -39,7 +39,7 @@ export class AccessControlController {
          @Headers(HEADER_BUILDING_ID) buildingId: string,
          @User() userId: string
 ) {
-    return this.accessControlService.update(id, updateAccessControlDto, buildingId, userId);
+    return this.accessControlService.update(id, updateAccessControlDto, userId);
   }
 
   @Delete(':id')
