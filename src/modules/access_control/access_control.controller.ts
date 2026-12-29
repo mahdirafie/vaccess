@@ -7,6 +7,8 @@ import { Roles } from '../auth/decorator/roles.decorator';
 import { RoleEnum } from '../auth/enum/role.enum';
 import { RolesGuard } from '../auth/guards/roles.guard';
 import { HEADER_BUILDING_ID } from '../../common/constants/building_id_header';
+import type { AccessTokenPayload } from '../auth/interface/auth.interface';
+import { User } from '../auth/decorator/user.decorator';
 
 
 @Roles(RoleEnum.MANAGER)
@@ -38,7 +40,7 @@ export class AccessControlController {
   }
 
   @Delete(':id')
-  remove(@Param('id') id: string) {
-    return this.accessControlService.remove(+id);
+  remove(@Param('id') id: string , @User() user: AccessTokenPayload) {
+    return this.accessControlService.remove(id, user.sub);
   }
 }

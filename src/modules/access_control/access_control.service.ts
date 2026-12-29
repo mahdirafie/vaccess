@@ -35,7 +35,7 @@ export class AccessControlService {
   }
 
   async findAllByBuildingId(buildingId: string) {
-    return await this.em.find(AccessControl, {building: {id: buildingId}});
+    return await this.em.find(AccessControl, { building: { id: buildingId } });
   }
 
   findOne(id: number) {
@@ -46,7 +46,25 @@ export class AccessControlService {
     return `This action updates a #${id} accessControl`;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} accessControl`;
+  async remove(id: string, userId: string) {
+    const accessControl = await this.checkOwnerShip(id, userId);
+
+    await this.em.removeAndFlush(accessControl);
+  }
+
+  private async checkOwnerShip(accessControlId: string, userId: string) {
+    const accessControl = await this.em.findOne(AccessControl, {
+      id: accessControlId, building: {
+        managers: {
+          id: userId
+        }
+      }
+    });
+
+    if (!accessControl) {
+      throw new HttpException("ACCESS CONTROL NOT FOUND!", HttpStatus.NOT_FOUND);
+    }
+
+    return accessControl;
   }
 }
