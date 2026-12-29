@@ -4,6 +4,8 @@ import { UpdateAccessControlDto } from './dto/update-access_control.dto';
 import { EntityManager } from '@mikro-orm/postgresql';
 import { AccessControl } from './entities/access_control.entity';
 import { Building } from '../building/entities/building.entity';
+import { AccessStatus } from './enums/access_status.enum';
+import { SearchAccessUnitsDTO } from './dto/search_access_unit.dto';
 
 @Injectable()
 export class AccessControlService {
@@ -70,5 +72,9 @@ export class AccessControlService {
     }
 
     return accessControl;
+  }
+
+  async getAllUnitsWithStatus(query: SearchAccessUnitsDTO) {
+    
   }
 }

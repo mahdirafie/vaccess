@@ -12,6 +12,7 @@ import { Manager } from '../../manager/entities/manager.entity';
 import { Resident } from '../../resident/entities/resident.entity';
 import { Building } from './building.entity';
 import { ResidentUnitPivot } from '../../resident/entities/resident-unit-pivot.entity';
+import { AccessUnit } from '../../access_control/entities/access_unit_pivot.entity';
 
 @Entity({ tableName: 'units' })
 export class Unit extends BaseEntity {
@@ -28,4 +29,7 @@ export class Unit extends BaseEntity {
 
     @Property({ type: 'string' })
     name!: string;
+
+    @OneToMany(() => AccessUnit, accessUnit => accessUnit.unit)
+    accessUnitPivots = new Collection<AccessUnit>(this);
 }
