@@ -34,8 +34,8 @@ export class AccessControlService {
     return accessControl;
   }
 
-  findAll() {
-    return `This action returns all accessControl`;
+  async findAllByBuildingId(buildingId: string) {
+    return await this.em.find(AccessControl, {building: {id: buildingId}});
   }
 
   findOne(id: number) {

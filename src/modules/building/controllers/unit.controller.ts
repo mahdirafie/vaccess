@@ -9,6 +9,7 @@ import type { AccessTokenPayload } from '../../auth/interface/auth.interface';
 import { User } from '../../auth/decorator/user.decorator';
 import { UnitService } from '../providers/unit.service';
 import { UpdateUnitDTO } from '../dto/update-unit.dto';
+import { HEADER_BUILDING_ID } from '../../../common/constants/building_id_header';
 
 @Roles(RoleEnum.MANAGER)
 @UseGuards(JwtAuthGuard,RolesGuard)
@@ -17,12 +18,12 @@ export class UnitController {
   constructor(private readonly unitService: UnitService) { }
 
   @Post('create')
-  create(@Body() dto: CreateUnitDTO, @Headers('xbuilding_id') buildingId: string) {
+  create(@Body() dto: CreateUnitDTO, @Headers(HEADER_BUILDING_ID) buildingId: string) {
     return this.unitService.createUnit(dto, buildingId);
   }
 
   @Get()
-  findUnitsByBuildingId(@Headers('xbuilding_id') buildingId: string,
+  findUnitsByBuildingId(@Headers(HEADER_BUILDING_ID) buildingId: string,
     @User() user: AccessTokenPayload
   ) {
     return this.unitService.findUnitsByBuildingId(buildingId, user.sub);

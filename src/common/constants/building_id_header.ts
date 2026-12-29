@@ -1,0 +1,1 @@
+export const HEADER_BUILDING_ID = 'xbuilding_id';

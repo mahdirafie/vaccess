@@ -6,6 +6,7 @@ import { JwtAuthGuard } from '../auth/guards/auth.guard';
 import { Roles } from '../auth/decorator/roles.decorator';
 import { RoleEnum } from '../auth/enum/role.enum';
 import { RolesGuard } from '../auth/guards/roles.guard';
+import { HEADER_BUILDING_ID } from '../../common/constants/building_id_header';
 
 
 @Roles(RoleEnum.MANAGER)
@@ -15,13 +16,15 @@ export class AccessControlController {
   constructor(private readonly accessControlService: AccessControlService) { }
 
   @Post()
-  create(@Body() createAccessControlDto: CreateAccessControlDto, @Headers('xbuilding_id') buildingId: string) {
+  create(@Body() createAccessControlDto: CreateAccessControlDto, @Headers(HEADER_BUILDING_ID) buildingId: string) {
     return this.accessControlService.create(createAccessControlDto, buildingId);
   }
 
   @Get()
-  findAll() {
-    return this.accessControlService.findAll();
+  findAllByBuildingId(
+    @Headers(HEADER_BUILDING_ID) buildingId: string
+  ) {
+    return this.accessControlService.findAllByBuildingId(buildingId);
   }
 
   @Get(':id')
