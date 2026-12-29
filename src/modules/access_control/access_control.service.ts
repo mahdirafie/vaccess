@@ -29,6 +29,8 @@ export class AccessControlService {
       building: buildingRef
     });
 
+    await this.em.persistAndFlush(accessControl);
+
     return accessControl;
   }
 
