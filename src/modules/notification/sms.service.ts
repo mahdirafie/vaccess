@@ -24,6 +24,19 @@ export class SmsService {
     return this.sendSms(phone, message);
   }
 
+  async publicElevator(accessControlPhone: string): Promise<void> {
+    const message = `normalMode`;
+    return this.sendSms(accessControlPhone, message);
+  }
+
+  async publicElevatorForFloor(
+    accessControlPhone: string,
+    floor: number,
+  ): Promise<void> {
+    const message = `floor:${floor}-normalMode`;
+    return this.sendSms(accessControlPhone, message);
+  }
+
   async sendSms(mobile: string, message: string): Promise<void> {
     try {
       await firstValueFrom(
