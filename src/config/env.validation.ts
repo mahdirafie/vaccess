@@ -16,8 +16,8 @@ export const envValidationSchema = Joi.object({
   OTP_MAX_ATTEMPTS: Joi.number().integer().min(1).default(5),
   OTP_RESEND_COOLDOWN_SECONDS: Joi.number().integer().min(0).default(60),
 
-  SMS_IR_API_KEY: Joi.string().required(),
-  SMS_IR_OTP_TEMPLATE_ID: Joi.number().required(),
+  TREZ_SMS_USERNAME: Joi.string().required(),
+  TREZ_SMS_PASSWORD: Joi.string().required(),
 
   JWT_SECRET: Joi.string().required(),
   JWT_ACCESS_EXPIRES_IN_MIN: Joi.number().required(),

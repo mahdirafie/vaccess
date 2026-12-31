@@ -3,53 +3,40 @@ import { HttpService } from '@nestjs/axios';
 import { ConfigService } from '@nestjs/config';
 import { firstValueFrom } from 'rxjs';
 
+const TREZ_SEND_MESSAGE_URL =
+  'https://smspanel.trez.ir/SendMessageWithCode.ashx';
+
 @Injectable()
 export class SmsService {
-  private readonly apiKey: string;
-  private readonly templateId: number;
+  private readonly username: string;
+  private readonly password: string;
 
   constructor(
     private readonly httpService: HttpService,
     private readonly configService: ConfigService,
   ) {
-    this.apiKey = this.configService.getOrThrow<string>('SMS_IR_API_KEY');
-
-    this.templateId = this.configService.getOrThrow<number>(
-      'SMS_IR_OTP_TEMPLATE_ID',
-    );
+    this.username = this.configService.getOrThrow<string>('TREZ_SMS_USERNAME');
+    this.password = this.configService.getOrThrow<string>('TREZ_SMS_PASSWORD');
   }
 
   async sendOtp(phone: string, otp: string): Promise<void> {
-    return this.generalSendSms(phone, this.templateId, [
-      {
-        name: 'CODE',
-        value: otp,
-      },
-    ]);
+    const message = `کد تایید شما: ${otp}`;
+    return this.sendSms(phone, message);
   }
 
-  async generalSendSms(
-    mobile: string,
-    templateId: number,
-    parameters: { name: string; value: string }[],
-  ): Promise<void> {
+  async sendSms(mobile: string, message: string): Promise<void> {
     try {
-      const response = await firstValueFrom(
-        this.httpService.post(
-          'https://api.sms.ir/v1/send/verify',
-          {
-            mobile,
-            templateId,
-            parameters,
+      await firstValueFrom(
+        this.httpService.get(TREZ_SEND_MESSAGE_URL, {
+          params: {
+            Username: this.username,
+            Password: this.password,
+            Mobile: mobile,
+            Message: message,
           },
-          {
-            headers: {
-              'X-API-KEY': this.apiKey,
-            },
-          },
-        ),
+        }),
       );
-    } catch (error) {
+    } catch {
       throw new InternalServerErrorException(
         'Failed to send verification code',
       );

@@ -30,8 +30,8 @@ Validated by Joi in `src/config/env.validation.ts`. Keep `.env.example` in sync.
 | `OTP_EXPIRE_SECONDS` | no | default `120` |
 | `OTP_MAX_ATTEMPTS` | no | default `5` |
 | `OTP_RESEND_COOLDOWN_SECONDS` | no | default `60` |
-| `SMS_IR_API_KEY` | **yes** | secret |
-| `SMS_IR_OTP_TEMPLATE_ID` | **yes** | number |
+| `TREZ_SMS_USERNAME` | **yes** | Trez panel login |
+| `TREZ_SMS_PASSWORD` | **yes** | secret |
 | `JWT_SECRET` | **yes** | long random secret |
 | `JWT_ACCESS_EXPIRES_IN_MIN` | **yes** | short, e.g. 15 |
 | `JWT_REFRESH_EXPIRES_IN_DAY` | **yes** | e.g. 30 |
