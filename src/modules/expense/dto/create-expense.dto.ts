@@ -1,24 +1,35 @@
-import { Type } from "class-transformer";
-import { IsArray, IsDate, IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
+import { Type } from 'class-transformer';
+import {
+  IsArray,
+  IsDate,
+  IsInt,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  Min,
+} from 'class-validator';
 
 export class CreateExpenseDto {
-    @IsString()
-    @IsNotEmpty()
-    title!: string;
+  @IsString()
+  @IsNotEmpty()
+  title!: string;
 
-    @IsString()
-    @IsNotEmpty()
-    description!: string;
+  @IsString()
+  @IsNotEmpty()
+  description!: string;
 
-    @IsNumber()
-    @IsNotEmpty()
-    amount!: number;
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  amount!: number;
 
-    @IsArray()
-    @IsOptional()
-    images?: string[];
+  @IsArray()
+  @IsString({ each: true })
+  @IsOptional()
+  images?: string[];
 
-    @IsDate()
-    @IsOptional()
-    expensedAt?: Date;
+  @Type(() => Date)
+  @IsDate()
+  @IsOptional()
+  expensedAt?: Date;
 }

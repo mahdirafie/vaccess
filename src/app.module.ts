@@ -17,6 +17,7 @@ import { AdminModule } from './modules/admin/admin.module';
 import { BuildingModule } from './modules/building/building.module';
 import { AccessControlModule } from './modules/access_control/access_control.module';
 import { AccessUnitController } from './modules/access_control/access_unit.controller';
+import { ExpenseModule } from './modules/expense/expense.module';
 
 @Module({
   imports: [
@@ -44,6 +45,7 @@ import { AccessUnitController } from './modules/access_control/access_unit.contr
     AdminModule,
     BuildingModule,
     AccessControlModule,
+    ExpenseModule,
   ],
   controllers: [AppController],
   providers: [],
