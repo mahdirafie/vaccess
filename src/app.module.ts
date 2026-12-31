@@ -45,7 +45,7 @@ import { AccessUnitController } from './modules/access_control/access_unit.contr
     BuildingModule,
     AccessControlModule,
   ],
-  controllers: [AppController, AccessUnitController],
+  controllers: [AppController],
   providers: [],
 })
 export class AppModule {}
